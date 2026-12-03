@@ -256,12 +256,34 @@
     .correccion .porque { margin: 14px 0 0; padding-left: 14px; border-left: 3px solid var(--verde); }
     .correccion li.mal .porque { border-left-color: var(--rojo); }
 
+    /* ---------- Contraseña ---------- */
+    .clave { margin-top: 32px; max-width: 30rem; }
+    .clave > label:first-child { display: block; margin-bottom: 8px; font-weight: 700; font-variation-settings: "wdth" 112; color: var(--verde); }
+    .clave .fila { display: flex; flex-wrap: wrap; gap: 12px; }
+    .clave input[type="password"] {
+      flex: 1 1 12rem;
+      min-width: 0;
+      padding: 14px 18px;
+      border: 2px solid rgba(255, 255, 255, 0.6);
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.25);
+      color: var(--tinta);
+      font: inherit;
+      font-size: 1.3rem;
+      letter-spacing: 0.12em;
+    }
+    .clave input[type="password"]:focus { border-color: var(--verde); outline: none; }
+    .recordar { display: flex; align-items: center; gap: 10px; margin-top: 16px; color: var(--tinta-suave); cursor: pointer; }
+    .recordar input { width: 22px; height: 22px; accent-color: var(--carta); }
+    .error { margin: 16px 0 0; padding-left: 14px; border-left: 3px solid var(--rojo); color: var(--tinta); }
+
     footer {
       padding: 32px 0 48px;
       border-top: 1px solid var(--raya);
       color: var(--tinta-suave);
       font-size: 0.95rem;
     }
+    .olvidar { margin: 12px 0 0; }
 
     @media (prefers-reduced-motion: reduce) {
       .boton, .progreso span { transition: none; }
@@ -279,8 +301,24 @@
     </header>
 
     <main>
+      <!-- ===================== Contraseña ===================== -->
+      <section class="inicio" id="vista-clave" aria-labelledby="t-clave" hidden>
+        <p class="marca">Curso de limpieza de edificios y locales</p>
+        <h1 id="t-clave"><span>Test</span><span>Curso Glo</span></h1>
+        <p class="entrada">Este test tiene contraseña. Escríbela para entrar.</p>
+        <form class="clave" id="f-clave">
+          <label for="clave">Contraseña</label>
+          <div class="fila">
+            <input id="clave" type="password" inputmode="numeric" autocomplete="off" spellcheck="false">
+            <button type="submit" class="boton" id="b-clave">Entrar</button>
+          </div>
+          <label class="recordar"><input type="checkbox" id="recordar" checked> Recordarla en este dispositivo</label>
+          <p class="error" id="clave-error" role="alert" hidden></p>
+        </form>
+      </section>
+
       <!-- ===================== Elegir tema ===================== -->
-      <section class="inicio" id="vista-inicio" aria-labelledby="t-inicio">
+      <section class="inicio" id="vista-inicio" aria-labelledby="t-inicio" hidden>
         <p class="marca">Curso de limpieza de edificios y locales</p>
         <h1 id="t-inicio"><span>Test</span><span>Curso Glo</span></h1>
         <p class="entrada">Elige un tema y contesta todas las preguntas. Cada una tiene cuatro respuestas y solo una es la buena. Al terminar verás cuáles has acertado y por qué.</p>
@@ -298,8 +336,8 @@
           <h2>De todo el curso</h2>
           <ul class="temas" id="lista-todo"></ul>
         </div>
-        <noscript><p class="entrada">El test necesita JavaScript activado en el navegador.</p></noscript>
       </section>
+      <noscript><p class="entrada">El test necesita JavaScript activado en el navegador.</p></noscript>
 
       <!-- ===================== Pregunta ===================== -->
       <section class="vista" id="vista-pregunta" hidden>
@@ -343,284 +381,16 @@
 
     <footer>
       Una web de Luis y Gloria. Preguntas preparadas a partir de los temas del curso de limpieza de edificios y locales. <a href="../">Volver a la portada</a>.
+      <p class="olvidar" id="olvidar" hidden><button type="button" class="enlace" id="b-olvidar">Olvidar la contraseña en este dispositivo</button></p>
     </footer>
   </div>
 
   <script>
     // ===================== Preguntas =====================
-    // En cada pregunta, la primera respuesta de "r" es la correcta.
-    // El orden de las respuestas (y de las preguntas) se baraja al hacer el test.
-    var TEMAS = [
-      {
-        nombre: "El círculo de Sinner",
-        preguntas: [
-          { p: "¿Qué cuatro factores forman el círculo de Sinner?",
-            r: ["Acción mecánica, acción química, temperatura y tiempo", "Agua caliente, jabón neutro, bayeta y fregona", "Barrer, fregar, aclarar y secar bien el suelo", "Suciedad, superficie, producto químico y máquina"],
-            e: "El círculo de Sinner reúne los cuatro factores de una limpieza completa: la acción mecánica, la química, la temperatura y el tiempo. Se combinan entre sí, y quien se dedica a la limpieza tiene que conocerlos bien." },
-          { p: "Si uno de los cuatro factores disminuye, ¿qué hay que hacer para que la limpieza salga bien?",
-            r: ["Compensarlo subiendo uno o varios de los otros factores", "Nada: la limpieza saldrá igual de bien", "Empezar otra vez la limpieza desde el principio", "Echar siempre el doble de producto químico"],
-            e: "Los cuatro factores son variables. Si uno baja (por ejemplo, hay poco tiempo), hay que compensarlo con los demás: más acción mecánica, el producto adecuado… Así el resultado final sigue siendo bueno. Echar más producto del recomendado no es la solución." },
-          { p: "¿Qué es la acción mecánica?",
-            r: ["Frotar o cepillar para quitar la suciedad", "El producto químico que se echa en el agua", "El tiempo que se deja actuar el producto", "Lo caliente que está el agua de limpiar"],
-            e: "La acción mecánica es el hecho físico de eliminar la suciedad: el movimiento de la mano al frotar con un cepillo en la limpieza manual, o el de los cepillos de una máquina." },
-          { p: "En un túnel de lavado, ¿qué es la acción mecánica?",
-            r: ["El movimiento de los cepillos", "El detergente que se echa", "El agua caliente", "Los minutos que dura el lavado"],
-            e: "En las máquinas, la acción mecánica la hace el movimiento de sus piezas, como los cepillos de un túnel de lavado. El detergente es la acción química, el agua caliente es la temperatura y los minutos son el tiempo." },
-          { p: "¿Qué es la acción química?",
-            r: ["Los productos químicos que se usan en cada limpieza", "Frotar la superficie con fuerza y con un cepillo", "Calentar bien el agua antes de empezar a limpiar", "Los minutos que se tarda en hacer la limpieza"],
-            e: "La acción química es el conjunto de productos que se emplean en cada limpieza. Es un factor fundamental: hay que elegir el producto que se adapte a cada tipo de limpieza." },
-          { p: "¿Cuánto producto de limpieza hay que usar?",
-            r: ["La dosis que recomienda el fabricante", "Cuanto más, mejor, porque limpia más", "Un chorro a ojo, según cada persona", "La mitad de lo que dice el fabricante"],
-            e: "Hay que usar el producto en la dosis que recomienda el fabricante. Es la única forma de conseguir el mejor resultado sin dañar las superficies, el entorno ni la salud de las personas." },
-          { p: "¿Por qué la temperatura no es un factor demasiado determinante?",
-            r: ["Ayuda con la grasa, pero algunos materiales no aguantan el calor", "Porque el agua caliente no ayuda nunca a quitar la suciedad", "Porque los productos químicos solo funcionan con agua fría", "Porque la temperatura solo cuenta cuando se limpia con máquinas"],
-            e: "La temperatura hace que el producto químico funcione mejor y facilita quitar la suciedad grasa. Pero no siempre se puede subir, porque algunos materiales no resisten el agua muy caliente." },
-          { p: "¿De qué depende el tiempo de limpieza?",
-            r: ["De la superficie, la suciedad, el producto y la forma de limpiar", "Solo de las ganas que tenga ese día la persona que limpia", "De nada: siempre son diez minutos por cada superficie", "Solo de lo caliente que esté el agua que se usa para limpiar"],
-            e: "El tiempo depende del tipo de superficie, de cuánta suciedad haya acumulada, del producto que se use y de si la limpieza es manual o con máquina. Conocerlo ayuda a limpiar bien sin dañar ninguna superficie." }
-        ]
-      },
-      {
-        nombre: "Residuos y reciclaje",
-        preguntas: [
-          { p: "¿Qué es un residuo?",
-            r: ["Todo material que generamos las personas y que se va a tirar", "Solo la comida que sobra después de comer en casa", "Un producto nuevo que todavía no ha usado nadie", "Solo lo que se tira al contenedor amarillo de envases"],
-            e: "Un residuo es cualquier material generado por la actividad humana que está destinado a desecharse. Con la industrialización hay muchos más que antes, y dañan la higiene, la salud y el medio ambiente." },
-          { p: "Según su estado físico, los residuos pueden ser…",
-            r: ["Sólidos, líquidos y gaseosos", "Grandes, medianos y pequeños", "Municipales, industriales y de construcción", "Orgánicos, de papel y de vidrio"],
-            e: "Por su estado físico hay residuos sólidos (basura urbana, restos forestales), líquidos (aguas residuales, purines) y gaseosos (humo de los coches, gases de las centrales eléctricas). «Municipales, industriales y de construcción» es la clasificación según su origen." },
-          { p: "¿Qué son los RSU?",
-            r: ["Residuos Sólidos Urbanos: los de casas, oficinas y comercios", "Los residuos que salen de las obras de construcción", "Los residuos radiactivos y los de los hospitales", "Los gases que echan los coches por el tubo de escape"],
-            e: "RSU significa Residuos Sólidos Urbanos. Son los residuos municipales: vienen del uso doméstico, de las oficinas y de la actividad comercial." },
-          { p: "¿Qué tres palabras forman la regla de las tres erres?",
-            r: ["Reducir, reutilizar y reciclar", "Recoger, repartir y revisar", "Romper, recoger y retirar", "Rellenar, regalar y recordar"],
-            e: "La regla de las 3 R sirve para cuidar el medio ambiente generando menos basura: reducir lo que compramos y consumimos, reutilizar las cosas antes de tirarlas y reciclar los materiales para que se puedan volver a usar." },
-          { p: "Volver a usar las cosas y darles la mayor utilidad posible antes de tirarlas es…",
-            r: ["Reutilizar", "Reducir", "Reciclar", "Desechar"],
-            e: "Eso es reutilizar, y así baja el volumen de basura. Reducir es comprar y consumir menos, y reciclar es someter los materiales a un proceso para fabricar cosas nuevas con ellos." },
-          { p: "¿Qué se tira al contenedor amarillo?",
-            r: ["Envases de plástico, latas y briks", "Juguetes y cubos de plástico", "Botellas y tarros de vidrio", "Periódicos y cajas de cartón"],
-            e: "El amarillo es solo para envases: botellas y envases de plástico, envases de metal (latas, bandejas de aluminio, aerosoles) y briks. El vidrio va al iglú verde y el papel y el cartón, al azul." },
-          { p: "¿Cuál de estas cosas NO va al contenedor amarillo, aunque sea de plástico?",
-            r: ["Un cubo de plástico", "Una botella de agua de plástico", "Una bolsa de patatas fritas", "Un bote de champú vacío"],
-            e: "Al amarillo solo van envases. Los juguetes, biberones y chupetes, utensilios de cocina y cubos de plástico no son envases, así que no van ahí aunque sean de plástico. La botella, la bolsa de patatas y el bote de champú sí son envases." },
-          { p: "¿Qué va al contenedor azul?",
-            r: ["Cajas de cartón, periódicos y revistas", "Briks de leche y de zumo", "Servilletas y pañuelos de papel usados", "Papel de aluminio de la cocina"],
-            e: "Al azul van los envases y cajas de cartón y el papel: periódicos, libros, revistas y bolsas de papel. No van el papel de aluminio, los briks (van al amarillo), los pañales, las servilletas ni los pañuelos de papel sucios." },
-          { p: "Una caja de cartón manchada de grasa o aceite, ¿va al contenedor azul?",
-            r: ["No, el cartón manchado de grasa o aceite no va al azul", "Sí, todo el cartón va siempre al contenedor azul", "Sí, pero solo si la caja es pequeña y está doblada", "No, va al iglú verde junto con las botellas de vidrio"],
-            e: "El cartel del contenedor azul lo dice claro: el papel y el cartón manchados de grasa o aceite no van ahí, porque estropean el reciclaje del resto del papel." },
-          { p: "¿Qué se tira al iglú verde?",
-            r: ["Botellas, frascos y tarros de vidrio", "Vasos y copas de cristal", "Bombillas y tubos fluorescentes", "Platos de porcelana o cerámica"],
-            e: "El iglú verde es para envases de vidrio: botellas de vino, cava o licores, frascos de perfume y colonia y tarros de mermelada o conservas. No van bombillas, fluorescentes, porcelana, cerámica, cristal de ventanas o espejos, vasos, copas, tapones ni corchos." },
-          { p: "¿Cuál de estas cosas NO va al iglú verde?",
-            r: ["Un espejo roto", "Una botella de vino", "Un tarro de mermelada", "Un frasco de colonia"],
-            e: "El cristal de ventanas y espejos no es un envase de vidrio, así que no va al iglú verde. Las botellas, los tarros y los frascos sí." },
-          { p: "¿Qué se tira al contenedor marrón?",
-            r: ["Restos de comida, posos de café y cáscaras de huevo", "Pañales, toallitas húmedas y compresas usadas", "Cápsulas de café de aluminio o de plástico", "Arena de gato y cenizas de la chimenea"],
-            e: "El marrón es para lo orgánico: restos de comida y de jardinería, infusiones, posos de café, cáscaras de huevo, de frutos secos y de marisco, tapones de corcho, papel de cocina sucio y palillos. No van pañales, toallitas, textil sanitario, cápsulas de café, arena de gato ni cenizas." },
-          { p: "¿Qué hacemos con el aceite de cocina usado?",
-            r: ["Llevarlo en una botella cerrada al punto de recogida", "Tirarlo por el fregadero con mucha agua caliente", "Echarlo al contenedor marrón con los restos de comida", "Tirarlo al váter y tirar de la cadena"],
-            e: "Un litro de aceite contamina mil litros de agua. Se echa en una botella de plástico (de gaseosa o de agua), se lleva bien tapada al punto de recogida más cercano y con él se fabrica biodiésel." },
-          { p: "¿Dónde se tiran las pilas usadas?",
-            r: ["En un recopilador o contenedor especial de pilas", "En la basura normal, junto con el resto de cosas", "En el contenedor amarillo, con los envases de metal", "En el contenedor marrón de restos orgánicos"],
-            e: "Las pilas son residuos tóxicos: contaminan si se tiran a la basura o al agua, o si se entierran. Se dejan en contenedores especiales (recopiladores) y el ayuntamiento las envía a un confinamiento especial." },
-          { p: "¿Por qué los tubos fluorescentes van a un contenedor especial?",
-            r: ["Porque llevan vapor de mercurio y otras sustancias", "Porque no caben en los contenedores de la calle", "Porque se pueden volver a vender en las tiendas", "Porque están hechos de plástico"],
-            e: "Los fluorescentes son lámparas de descarga que llevan vapor de mercurio y otras sustancias. Por eso se recogen aparte, en contenedores específicos para lámparas." },
-          { p: "¿Qué es un Garbigune?",
-            r: ["Un centro donde los vecinos llevan residuos especiales", "Un contenedor de la calle para restos de comida", "Una empresa que limpia edificios y locales", "Un camión que recoge la basura por la noche"],
-            e: "El Garbigune es un centro de aportación voluntaria (un punto limpio). Vecinos y pequeños comercios llevan electrodomésticos de línea blanca y marrón, restos de obras de hasta 1 m³, enseres, medicinas, textiles, vidrio, pilas, papel, cartón y envases." },
-          { p: "Un frigorífico o una lavadora son electrodomésticos de línea…",
-            r: ["Blanca", "Marrón", "Verde", "Amarilla"],
-            e: "Los frigoríficos y las lavadoras son de línea blanca. Los ordenadores, televisores y vídeos son de línea marrón. Los dos tipos se llevan al Garbigune." },
-          { p: "¿Dónde dejamos la ropa, el calzado o los juguetes que ya no usamos?",
-            r: ["En el contenedor de recogida de textil", "En el contenedor amarillo de envases", "En el contenedor azul de papel y cartón", "En el contenedor marrón de orgánico"],
-            e: "Hay contenedores para la recogida de textil (ropa, calzado…) que también admiten pequeños electrodomésticos, libros, juguetes y artículos del hogar, para que se puedan reutilizar." }
-        ]
-      },
-      {
-        nombre: "Conceptos básicos",
-        preguntas: [
-          { p: "Según el curso, ¿qué es la suciedad?",
-            r: ["Un fallo en la colocación o el orden de una sustancia", "Cualquier objeto que ya no sirve y se tira a la basura", "Las bacterias y los microbios que viven en una superficie", "El polvo que solo se ve cuando entra mucha luz"],
-            e: "La suciedad es una sustancia que no está en su sitio: un fallo en su colocación o en su orden. Por ejemplo, la tierra en una maceta no es suciedad, pero en el suelo del salón sí." },
-          { p: "¿Qué es limpiar?",
-            r: ["Quitar la suciedad, las imperfecciones o los defectos de algo", "Eliminar todas las bacterias y todas las formas vivas", "Tirar a la basura todo lo que ya no sirve para nada", "Cambiar de sitio los muebles para dejar la sala ordenada"],
-            e: "La limpieza es la acción y efecto de limpiar: quitar la suciedad, las imperfecciones o los defectos de algo. Eliminar todas las formas vivas es otra cosa: la esterilización." },
-          { p: "¿Qué es la desinfección?",
-            r: ["Destruir las bacterias para que el sitio no dañe a las personas", "Eliminar todas las bacterias, microorganismos y formas vivas", "Quitar el polvo de los muebles con un paño seco y limpio", "Separar los residuos en casa para poder reciclarlos luego"],
-            e: "Desinfectar es destruir las bacterias de un ambiente o superficie para que no sea nocivo para las personas. No elimina todas las formas vivas: eso es esterilizar." },
-          { p: "¿Qué es la esterilización?",
-            r: ["Eliminar todas las bacterias y formas vivas posibles", "Destruir solo las bacterias que hacen daño a las personas", "Limpiar la superficie con agua y un poco de jabón neutro", "Abrir bien las ventanas para ventilar una habitación"],
-            e: "Esterilizar es eliminar todas las bacterias, microorganismos y formas vivas posibles. Va más allá que desinfectar, que destruye las bacterias hasta que el sitio no sea nocivo." },
-          { p: "¿Qué diferencia hay entre un residuo y la basura?",
-            r: ["El residuo se puede reutilizar o reciclar; la basura no", "La basura se puede reutilizar o reciclar; el residuo no", "Ninguna: las dos palabras significan exactamente lo mismo", "El residuo siempre es líquido y la basura siempre es sólida"],
-            e: "Un residuo es lo que su dueño desecha o quiere desechar, pero todavía puede reutilizarse o reciclarse. La basura es un residuo que ya no sirve: no se puede reutilizar ni reciclar." },
-          { p: "¿Cuáles son los criterios más usados para clasificar los residuos?",
-            r: ["Su peligrosidad, su origen y su composición", "Su color, su olor y su tamaño", "Su precio, su marca y su fecha", "El día, la hora y la calle de recogida"],
-            e: "Los criterios más utilizados son tres: según la peligrosidad de los residuos, según su origen y según su composición." },
-          { p: "¿Qué hace el personal de limpieza?",
-            r: ["Limpia y mantiene superficies y muebles con técnicas y productos adecuados", "Solo barre y friega los suelos, sin pensar en qué productos usar", "Recoge la basura de los edificios y la lleva al vertedero de la ciudad", "Arregla los muebles, las paredes y las tuberías que se han roto"],
-            e: "El personal de limpieza limpia y mantiene superficies y mobiliario de edificios y locales. Elige técnicas, productos, herramientas y máquinas para que el lugar quede higiénico y bien conservado." },
-          { p: "¿Qué normativa tiene que cumplir el personal de limpieza en su trabajo?",
-            r: ["La de seguridad y salud", "La de tráfico", "La de construcción de edificios", "Ninguna en especial"],
-            e: "El personal de limpieza trabaja cumpliendo la normativa aplicable en materia de seguridad y salud." }
-        ]
-      },
-      {
-        nombre: "Revestimientos de piedra",
-        preguntas: [
-          { p: "¿Qué tres cualidades aporta la piedra como revestimiento?",
-            r: ["Belleza, durabilidad y resistencia", "Calidez, textura y personalidad", "Ligereza, flexibilidad y bajo precio", "Brillo, suavidad y mucho color"],
-            e: "La piedra aporta belleza, durabilidad y resistencia. «Calidez, textura y personalidad» es lo que aportan los revestimientos textiles." },
-          { p: "¿Qué piedra natural es dura y resistente, ideal para cocinas con mucho uso?",
-            r: ["El granito", "La caliza", "El travertino", "El mármol"],
-            e: "El granito es la piedra natural más dura: durabilidad, resistencia y resistencia a la temperatura muy altas y muy poca porosidad. Por eso es ideal para sitios con mucho uso, como las cocinas." },
-          { p: "¿Qué piedra natural da elegancia y lujo y se usa en baños y chimeneas?",
-            r: ["El mármol", "La pizarra", "El granito", "La caliza"],
-            e: "El mármol se asocia a la elegancia y el lujo, y es ideal para baños y chimeneas. Su durabilidad, su resistencia y su porosidad son medias." },
-          { p: "¿Qué piedra natural tiene textura natural y aspecto rústico?",
-            r: ["La pizarra", "El mármol", "El cuarzo", "El terrazo"],
-            e: "La pizarra tiene textura natural y aspecto rústico, y se usa en paredes y suelos. El cuarzo y el terrazo no son naturales: son piedras artificiales." },
-          { p: "¿Se pueden usar productos ácidos para limpiar las piedras naturales?",
-            r: ["No, en ninguna de ellas", "Sí, en todas, porque la piedra es muy dura", "Solo en el granito", "Solo en el mármol"],
-            e: "En la tabla de características, la fila de productos ácidos dice NO en todas: granito, pizarra, mármol, travertino y caliza. Los ácidos dañan la piedra natural." },
-          { p: "¿Qué dos piedras naturales son las más porosas?",
-            r: ["El travertino y la caliza", "El granito y la pizarra", "El granito y el mármol", "La pizarra y el mármol"],
-            e: "El travertino y la caliza tienen porosidad alta: absorben más los líquidos y se manchan más. El granito tiene muy poca, y la pizarra y el mármol, media." },
-          { p: "¿Qué piedra natural tiene la durabilidad y la resistencia más bajas?",
-            r: ["La caliza", "El granito", "La pizarra", "El travertino"],
-            e: "La caliza tiene durabilidad y resistencia bajas, aguanta poco la temperatura y es la de mantenimiento más difícil. Es suave, porosa, cálida y acogedora, y se usa en paredes exteriores e interiores." },
-          { p: "¿Por qué la piedra natural puede necesitar un sellado?",
-            r: ["Porque es porosa y así se protege de las manchas", "Porque si no, se rompe al pisarla", "Porque si no, no se puede poner en interiores", "Porque así pesa menos y se instala mejor"],
-            e: "La porosidad es una de sus desventajas: algunas piedras naturales absorben líquidos y necesitan un sellado que las proteja de las manchas. Las otras desventajas son el coste y el peso, que obliga a una instalación profesional." },
-          { p: "¿De qué está hecho el terrazo?",
-            r: ["De mármol y cemento", "De arcillas cocidas a alta temperatura", "De madera prensada", "De vidrio y resina"],
-            e: "El terrazo es una piedra artificial de mármol más cemento, con aspecto clásico. Se usa en suelos, paredes y encimeras. Las arcillas cocidas a alta temperatura son el gres." },
-          { p: "¿Qué piedra artificial se hace con arcillas cocidas a altas temperaturas?",
-            r: ["El gres", "El terrazo", "El cuarzo", "La pizarra"],
-            e: "El gres es una mezcla de arcillas y otros materiales cocida a altas temperaturas. Tiene poca porosidad y alta resistencia, y se usa en suelos, paredes y encimeras." },
-          { p: "¿Cuál es una ventaja de las piedras artificiales?",
-            r: ["Son menos porosas y más fáciles de mantener", "Son siempre más baratas que las naturales", "Tienen un aspecto más natural", "Se reparan más fácilmente"],
-            e: "Sus ventajas son la uniformidad de color y textura, la calidad, la resistencia a manchas, rayaduras y químicos, el fácil mantenimiento, la versatilidad y la sostenibilidad. Las otras tres respuestas son justo sus desventajas: algunas son caras, tienen poca naturalidad y pueden ser más difíciles de reparar." },
-          { p: "¿Cuál es una desventaja de las piedras artificiales?",
-            r: ["A veces son más complicadas de reparar", "Absorben mucha agua", "Se manchan con mucha facilidad", "No se pueden poner en suelos"],
-            e: "Las piedras artificiales pueden ser más difíciles de reparar, tienen poca naturalidad y algunas, como el cuarzo, son caras. En cambio, son poco porosas, resisten las manchas y muchas se usan en suelos, como el terrazo o el gres." }
-        ]
-      },
-      {
-        nombre: "Tipos de revestimientos",
-        preguntas: [
-          { p: "¿Cuántos grupos de revestimientos estudiamos en el curso?",
-            r: ["Seis", "Tres", "Cuatro", "Diez"],
-            e: "Son seis: madera, piedra, metal, plástico, textiles, y vidrio y espejos." },
-          { p: "¿En qué grupo de revestimientos están el vinilo, el PVC, la melamina y el corian?",
-            r: ["Plástico", "Metal", "Textiles", "Piedra"],
-            e: "El vinilo, el PVC, la melamina y el corian son revestimientos de plástico." },
-          { p: "El acero, el aluminio, el cobre y el hierro son revestimientos de…",
-            r: ["Metal", "Piedra", "Plástico", "Vidrio"],
-            e: "Son los cuatro metales que aparecen en el curso: acero, aluminio, cobre y hierro." },
-          { p: "Las alfombras, las moquetas y los tapizados son revestimientos…",
-            r: ["Textiles", "De plástico", "De madera", "De piedra"],
-            e: "Son revestimientos textiles, hechos con tejidos de fibras naturales o sintéticas." },
-          { p: "Según su tratamiento, la madera puede ser…",
-            r: ["Tratada o sin tratar", "Natural o artificial", "Templada o espejada", "Dura o blanda"],
-            e: "Según el tratamiento, la madera es tratada (con protección) o sin tratar (sin protección). «Dura o blanda» es la clasificación según su origen, y «natural o artificial» es la de la piedra." },
-          { p: "¿Qué dos tipos de piedra hay?",
-            r: ["Natural y artificial", "Tratada y sin tratar", "Templada y espejo", "Maciza y laminada"],
-            e: "La piedra puede ser natural (granito, mármol, pizarra, caliza, travertino) o artificial (cuarzo, terrazo, cemento, mármol artificial, gres)." },
-          { p: "¿Cuál de estos materiales pertenece al grupo de vidrio y espejos?",
-            r: ["El vidrio templado", "La melamina", "El corian", "La moqueta"],
-            e: "En el grupo de vidrio y espejos están el vidrio templado y los espejos. La melamina y el corian son plásticos, y la moqueta es un textil." },
-          { p: "¿Cuál de estos NO es un revestimiento de metal?",
-            r: ["La melamina", "El aluminio", "El cobre", "El acero"],
-            e: "La melamina es un plástico. El aluminio, el cobre y el acero (y también el hierro) son metales." }
-        ]
-      },
-      {
-        nombre: "La madera",
-        preguntas: [
-          { p: "Según su origen, la madera puede ser…",
-            r: ["Dura o blanda", "Tratada o sin tratar", "Natural o artificial", "Maciza o de chapa"],
-            e: "Según su origen hay maderas duras (roble, nogal, caoba), más resistentes y duraderas, y blandas (pino, abeto, cedro), más ligeras y económicas. «Tratada o sin tratar» es la clasificación según su tratamiento." },
-          { p: "¿Cuál de estas maderas es dura?",
-            r: ["Roble", "Pino", "Abeto", "Cedro"],
-            e: "El roble es una madera dura, como el nogal y la caoba. El pino, el abeto y el cedro son maderas blandas." },
-          { p: "¿Cómo son las maderas blandas, como el pino?",
-            r: ["Más ligeras y económicas", "Más resistentes y duraderas", "Más pesadas y caras", "Imposibles de barnizar"],
-            e: "Las maderas blandas (pino, abeto, cedro) son más ligeras y económicas. Las duras (roble, nogal, caoba) son las más resistentes y duraderas." },
-          { p: "¿Cómo es la madera sin tratar?",
-            r: ["Sin protección, muy porosa y se deforma con facilidad", "Tiene una capa de barniz, es lisa y es poco porosa", "Aguanta muy bien el agua, la humedad y las manchas", "Es la que mejor resiste los productos de limpieza"],
-            e: "La madera sin tratar no tiene ninguna protección: es muy porosa, se deforma con facilidad y hay que cuidarla de las manchas, la humedad y los rayones." },
-          { p: "¿Cómo se quita el polvo a diario de la madera sin tratar?",
-            r: ["Con un paño seco o un aspirador con cepillo suave", "Con un cubo de agua caliente y un chorro de lejía", "Con un estropajo metálico para que quede lisa", "Con un paño bien empapado en alcohol de limpieza"],
-            e: "Como no tiene protección, a diario se limpia en seco: con un paño seco o con un aspirador con cepillo suave. Hay que evitar la humedad excesiva." },
-          { p: "Para la suciedad difícil en madera sin tratar, ¿qué se usa?",
-            r: ["Agua con un poco de vinagre blanco, en poca cantidad", "Amoníaco puro, sin rebajarlo con nada de agua", "Mucha agua caliente con un buen chorro de lejía", "Un producto abrasivo y un estropajo de aluminio"],
-            e: "Para la suciedad difícil se usa agua y vinagre blanco en pocas cantidades. Las manchas leves se frotan con un paño seco o con una esponja humedecida en agua." },
-          { p: "¿Cómo se limpia cada semana la madera tratada?",
-            r: ["Con un paño humedecido en agua y jabón neutro", "Con lejía y un estropajo para que quede limpia", "Con amoníaco, para que la madera brille más", "Con un paño mojado en agua mezclada con alcohol"],
-            e: "Cada semana, con un paño humedecido en agua y jabón neutro. A diario basta con quitar el polvo con un paño seco o un poco húmedo." },
-          { p: "¿Qué hay que evitar al limpiar la madera barnizada o lacada?",
-            r: ["Abrasivos, estropajos metálicos, amoníaco y alcohol", "El paño humedecido con agua y jabón neutro", "Quitarle el polvo a diario con un paño seco", "Limpiarla con un paño una vez a la semana"],
-            e: "Los productos abrasivos, las esponjas metálicas y los limpiadores con amoníaco o alcohol dañan el barniz. El paño húmedo con jabón neutro y quitar el polvo a diario es justo lo que se recomienda." },
-          { p: "¿Qué acabado de la madera es natural pero necesita mucho mantenimiento?",
-            r: ["Encerado", "Barnizado", "Lacado", "Aceitado"],
-            e: "El encerado es un acabado natural de alto mantenimiento. El barnizado es una capa que repele el agua y la suciedad y se limpia rápido; el lacado (brillante o mate) resiste muy bien las manchas; el aceitado resalta la veta y protege de la humedad." },
-          { p: "¿Qué acabado resalta la veta natural de la madera y la protege de la humedad?",
-            r: ["Aceitado", "Lacado", "Barnizado", "Encerado"],
-            e: "El aceitado resalta la veta natural de la madera y la protege contra la humedad. Para mantenerlo, hay que aplicar aceite regularmente." },
-          { p: "¿Qué madera es económica y se usa en muebles y suelos?",
-            r: ["La laminada o aglomerada", "La maciza, de una pieza", "La de chapa decorativa", "La de caoba maciza"],
-            e: "La madera laminada o aglomerada es económica y se usa en muebles y suelos. La maciza va en estructuras y muebles de alta calidad, y las chapas, en revestimientos y decoración." },
-          { p: "¿Qué le puede pasar a la madera con mucha humedad?",
-            r: ["Puede hincharse o coger moho", "Se vuelve más dura", "Gana brillo", "No le pasa nada"],
-            e: "La humedad puede hinchar la madera o hacer que salga moho. Otros factores que la dañan son el sol directo, los productos químicos y los arañazos y golpes." },
-          { p: "¿Qué le hace el sol directo a la madera?",
-            r: ["Puede decolorarla o agrietarla", "La protege de la humedad", "La hace más resistente", "Le da más brillo"],
-            e: "El sol directo puede decolorar o agrietar la madera. Por eso es uno de los factores que la dañan, junto con la humedad, los productos químicos y los golpes." }
-        ]
-      },
-      {
-        nombre: "Revestimientos textiles",
-        preguntas: [
-          { p: "¿Qué aportan los revestimientos textiles?",
-            r: ["Calidez, textura y personalidad", "Belleza, durabilidad y resistencia", "Frescor, brillo y dureza", "Impermeabilidad y dureza"],
-            e: "Los textiles aportan calidez, textura y personalidad. «Belleza, durabilidad y resistencia» es lo que aporta la piedra." },
-          { p: "¿Dónde encontramos revestimientos textiles?",
-            r: ["En suelos, paredes, muebles y ventanas", "Solo en el suelo, en forma de alfombras", "Solo en las camas: sábanas y mantas", "Solo en los baños: toallas y alfombrillas"],
-            e: "Están en el suelo (alfombras y moquetas de lana, algodón, seda, yute u otras fibras naturales o sintéticas), en las paredes, en los muebles (tapizados) y en las ventanas (cortinas)." },
-          { p: "¿Qué hay que hacer antes de limpiar cualquier revestimiento textil?",
-            r: ["Leer las instrucciones del fabricante", "Mojarlo con agua caliente", "Echarle lejía para desinfectar", "Cepillarlo con un cepillo metálico"],
-            e: "Antes de limpiar cualquier textil hay que leer las instrucciones del fabricante o la etiqueta, para saber qué método y qué productos se pueden usar sin estropearlo." },
-          { p: "¿Qué tres cosas hay que tener en cuenta al limpiar textiles?",
-            r: ["Frecuencia, método y productos", "Color, precio y tamaño", "Peso, forma y marca", "Día, hora y temperatura"],
-            e: "Hay que pensar en la frecuencia (cada cuánto se limpia), el método (cómo se limpia) y los productos (con qué se limpia)." },
-          { p: "¿Qué textiles necesitan limpiarse con menos frecuencia?",
-            r: ["Los de las paredes y los muebles", "Los del suelo", "Los de las ventanas", "Todos se limpian igual de a menudo"],
-            e: "La frecuencia depende del uso y de la suciedad. Los textiles de paredes y muebles se limpian menos que los del suelo y las ventanas." },
-          { p: "¿Qué productos se usan para limpiar textiles?",
-            r: ["Suaves y específicos para textiles", "Los más fuertes que haya", "Lejía en todos los casos", "Disolvente o aguarrás"],
-            e: "Hay que usar productos suaves y específicos, porque algunos químicos pueden dañar o decolorar los revestimientos textiles." },
-          { p: "¿Cómo se limpian habitualmente las alfombras y moquetas del suelo?",
-            r: ["Aspirándolas con regularidad", "Fregándolas con lejía cada día", "Lavándolas con agua hirviendo", "Barriéndolas con una escoba dura"],
-            e: "Los textiles del suelo se aspiran regularmente. Si hace falta más, se usa un limpiador comercial o agua con detergente." },
-          { p: "¿Qué hay que hacer cuando cae una mancha en una alfombra?",
-            r: ["Quitarla de inmediato", "Esperar a que se seque", "Dejarla para la limpieza del mes", "Taparla con un mueble"],
-            e: "Uno de los consejos del curso es quitar las manchas de inmediato: cuanto más tiempo pasa, más se agarran al tejido." },
-          { p: "Según el material, ¿qué métodos hay para limpiar textiles?",
-            r: ["Aspirar, limpieza en seco o lavado profesional", "Fregar con fregona, lejía y agua caliente", "Meterlo todo en la lavadora a 90 grados", "Frotarlo con un cepillo metálico y jabón"],
-            e: "El método depende del material y de cómo está hecho el textil: aspirar, limpiar en seco o llevarlo a un lavado profesional." },
-          { p: "¿Cómo se limpian los textiles de las paredes y las ventanas?",
-            r: ["Se aspiran o se limpian con un paño húmedo", "Se friegan con lejía y estropajo", "Se mojan con una manguera", "No se limpian nunca"],
-            e: "Las telas de las paredes y las ventanas normalmente se aspiran, y también se puede usar un paño húmedo." },
-          { p: "¿Cuál de estos es uno de los consejos extra para los textiles?",
-            r: ["Usar protectores en muebles, alfombras y ventanas", "Limpiarlos solo una vez al año, en primavera", "No mirar la etiqueta para no perder tiempo", "Usar siempre el producto más fuerte que haya"],
-            e: "Los consejos extra son: usar protectores en muebles, alfombras y ventanas; limpiar con regularidad; aspirar y quitar las manchas de inmediato; mirar la etiqueta o las instrucciones; y confiar en un profesional cuando haga falta." }
-        ]
-      }
-    ];
+    // Las preguntas van cifradas con la contraseña en preguntas.cifradas.json
+    // (el repo es público). Se descifran aquí, en el navegador, al escribirla.
+    // Para cambiarlas: herramientas/test-curso-glo.mjs (descifrar, editar y cifrar).
+    var TEMAS = null;
 
     // ===================== El test =====================
     (function () {
@@ -681,7 +451,7 @@
 
       // ---------- Cambiar de pantalla ----------
       function vista(nombre, foco) {
-        ["inicio", "pregunta", "resultado"].forEach(function (v) { $("vista-" + v).hidden = v !== nombre; });
+        ["clave", "inicio", "pregunta", "resultado"].forEach(function (v) { $("vista-" + v).hidden = v !== nombre; });
         var seccion = $("vista-" + nombre);
         var arriba = seccion.getBoundingClientRect().top;
         if (arriba < 0 || arriba > window.innerHeight * 0.4) {
@@ -892,7 +662,87 @@
       $("r-otro").addEventListener("click", mostrarInicio);
       $("r-otro-2").addEventListener("click", mostrarInicio);
 
-      mostrarInicio();
+      // ---------- Contraseña ----------
+      // Las preguntas se descifran con una llave sacada de la contraseña
+      // (PBKDF2-SHA256 + AES-GCM). Si se marca "Recordarla", se guarda la llave
+      // (no la contraseña) en este navegador para no tener que escribirla más.
+      var CIFRADO = "preguntas.cifradas.json";
+      var LLAVE = "test-curso-glo-llave";
+      var paquete = null;
+
+      function deB64(s) { var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
+      function aB64(buf) { var a = new Uint8Array(buf), s = ""; for (var i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s); }
+
+      function abrir(llave) {
+        return crypto.subtle.decrypt({ name: "AES-GCM", iv: deB64(paquete.iv) }, llave, deB64(paquete.datos))
+          .then(function (claro) { return JSON.parse(new TextDecoder().decode(claro)); });
+      }
+      function llaveDe(clave) {
+        return crypto.subtle.importKey("raw", new TextEncoder().encode(clave), "PBKDF2", false, ["deriveKey"])
+          .then(function (base) {
+            return crypto.subtle.deriveKey({ name: "PBKDF2", salt: deB64(paquete.sal), iterations: paquete.iter, hash: "SHA-256" },
+              base, { name: "AES-GCM", length: 256 }, true, ["decrypt"]);
+          });
+      }
+      function entrar(temas) {
+        TEMAS = temas;
+        $("olvidar").hidden = !leer(LLAVE);
+        mostrarInicio();
+      }
+      function pedirClave(aviso) {
+        $("clave-error").textContent = aviso || "";
+        $("clave-error").hidden = !aviso;
+        vista("clave", $("clave"));
+      }
+
+      $("f-clave").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var clave = $("clave").value.trim();
+        if (!paquete || !clave) return;
+        var boton = $("b-clave");
+        boton.disabled = true;
+        boton.textContent = "Comprobando…";
+        $("clave-error").hidden = true;
+        var llave;
+        llaveDe(clave)
+          .then(function (k) { llave = k; return abrir(k); })
+          .then(function (temas) {
+            if (!$("recordar").checked) return temas;
+            return crypto.subtle.exportKey("raw", llave).then(function (bruta) {
+              guardar(LLAVE, { sal: paquete.sal, llave: aB64(bruta) });
+              return temas;
+            });
+          })
+          .then(function (temas) { $("clave").value = ""; entrar(temas); },
+                function () { pedirClave("Contraseña incorrecta. Prueba otra vez."); $("clave").select(); })
+          .then(function () { boton.disabled = false; boton.textContent = "Entrar"; });
+      });
+      $("b-olvidar").addEventListener("click", function () {
+        borrar(LLAVE);
+        borrar(GUARDADO);
+        TEMAS = null;
+        $("olvidar").hidden = true;
+        pedirClave();
+      });
+
+      function desbloquear() {
+        if (!window.crypto || !crypto.subtle || !window.TextDecoder) {
+          pedirClave("Este navegador no puede abrir el test. Prueba con Chrome, Firefox o Safari actualizados.");
+          return;
+        }
+        fetch(CIFRADO, { cache: "no-cache" })
+          .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+          .then(function (p) {
+            paquete = p;
+            var g = leer(LLAVE);
+            if (!g || g.sal !== p.sal) { pedirClave(); return; }
+            return crypto.subtle.importKey("raw", deB64(g.llave), "AES-GCM", false, ["decrypt"])
+              .then(abrir)
+              .then(entrar, function () { borrar(LLAVE); pedirClave(); });
+          })
+          .catch(function () { pedirClave("No se han podido cargar las preguntas. Comprueba la conexión y recarga la página."); });
+      }
+      desbloquear();
     })();
 
     // Contador de visitas (servicio gratuito Abacus), el mismo que en la portada.
