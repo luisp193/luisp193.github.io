@@ -8,4 +8,5 @@ Página de descargas publicada con GitHub Pages en https://luis-gloria.com/
   - Simulador Foto (`luisp193/FOTOGRAFIA`): `releases/latest/download/simulador-foto.apk`
   - qBittorrent para Ubuntu (`luisp193/qBittorrent`): `releases/latest/download/qBittorrent-x86_64.AppImage`
 - La versión, fecha y tamaño de cada programa se leen en el navegador desde la API de GitHub.
+- `test-curso-glo/index.html` es el Test Curso Glo (https://luis-gloria.com/test-curso-glo/): preguntas de cuatro respuestas del curso de limpieza de edificios y locales, por temas, con la corrección explicada al final. Las preguntas están en la variable `TEMAS` del propio archivo (la primera respuesta de cada una es la correcta; al hacer el test se barajan).
 - `robots.txt` y `sitemap.xml` son para Google (Search Console).

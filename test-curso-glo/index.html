@@ -1,0 +1,917 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Test Curso Glo: limpieza de edificios y locales</title>
+  <meta name="description" content="Test de preguntas con cuatro respuestas para practicar el curso de limpieza de edificios y locales: círculo de Sinner, residuos y reciclaje, piedra, madera y textiles. Al terminar, la corrección explicada.">
+  <link rel="canonical" href="https://luis-gloria.com/test-curso-glo/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Luis y Gloria">
+  <meta property="og:title" content="Test Curso Glo">
+  <meta property="og:description" content="Practica el curso de limpieza de edificios y locales con preguntas de cuatro respuestas y la explicación de cada una.">
+  <meta property="og:url" content="https://luis-gloria.com/test-curso-glo/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231E1E1E'/%3E%3Cpath d='M16 7v18M7 16h18' stroke='%23E53935' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      /* Paleta rojo y verde, siempre en oscuro (la misma que la portada) */
+      --papel: #0f2a1a;
+      --carta: #1f6b34;
+      --tinta: #eef5ec;
+      --tinta-suave: #b4cdba;
+      --raya: rgba(255, 255, 255, 0.2);
+      --borde: rgba(255, 255, 255, 0.32);
+      --verde: #7fd48a;
+      --rojo: #ff6b66;
+      --boton: #c62828;
+      --mira: #ff3b36;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      background: var(--papel);
+      color: var(--tinta);
+      font-family: "Archivo", system-ui, sans-serif;
+      font-size: 1.125rem;
+      line-height: 1.6;
+      font-variation-settings: "wdth" 100;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--rojo); text-underline-offset: 0.18em; }
+    :focus-visible { outline: 3px solid var(--mira); outline-offset: 3px; }
+
+    .pagina { max-width: 76rem; margin: 0 auto; padding: 0 16px; }
+    @media (min-width: 720px) { .pagina { padding: 0 32px; } }
+
+    /* ---------- Cabecera ---------- */
+    .sitio {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px;
+      padding: 20px 0 0;
+      font-size: 1rem;
+      font-weight: 600;
+      font-variation-settings: "wdth" 112;
+    }
+    .menu { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+    .menu a { text-decoration: none; color: var(--verde); }
+    .menu a + a { color: var(--tinta); }
+    .menu a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--rojo); text-decoration-thickness: 2px; }
+    .visitas { color: var(--tinta-suave); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+    /* ---------- Elegir tema ---------- */
+    .inicio { padding: 40px 0 40px; }
+    @media (min-width: 960px) { .inicio { padding: 64px 0 56px; } }
+    .marca {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--tinta-suave);
+      font-variation-settings: "wdth" 112;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(3.4rem, 13vw, 6.6rem);
+      line-height: 0.9;
+      font-weight: 800;
+      font-variation-settings: "wdth" 125;
+      letter-spacing: -0.015em;
+    }
+    h1 span { display: block; color: var(--verde); }
+    h1 span + span { color: var(--rojo); }
+    .entrada { margin: 24px 0 0; max-width: 36rem; font-size: 1.25rem; line-height: 1.5; }
+
+    .a-medias {
+      margin: 32px 0 0;
+      padding: 16px 0 0;
+      border-top: 3px solid var(--verde);
+      display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px;
+    }
+    .a-medias p { margin: 0; color: var(--tinta-suave); }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      line-height: 1.1;
+      font-weight: 750;
+      font-variation-settings: "wdth" 118;
+      color: var(--verde);
+    }
+    .grupo { margin-top: 48px; }
+    .temas { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+    @media (min-width: 720px) { .temas { grid-template-columns: 1fr 1fr; gap: 16px 24px; } }
+    .tema {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      align-content: start;
+      gap: 2px;
+      padding: 14px 18px 16px;
+      text-align: left;
+      background: transparent;
+      color: var(--tinta);
+      border: 1.5px solid var(--borde);
+      border-left: 6px solid var(--rojo);
+      border-radius: 12px;
+      font: inherit;
+      cursor: pointer;
+    }
+    .tema:hover { border-color: var(--verde); border-left-color: var(--rojo); }
+    .tema .num { color: var(--rojo); font-weight: 700; font-size: 0.95rem; font-variation-settings: "wdth" 112; }
+    .tema .nombre { font-size: 1.3rem; line-height: 1.2; font-weight: 750; font-variation-settings: "wdth" 110; }
+    .tema .info { margin-top: 4px; color: var(--tinta-suave); font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+    .tema .info strong { color: var(--tinta); }
+
+    /* ---------- Botones ---------- */
+    .boton {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 15px 28px;
+      border: 3px solid var(--boton);
+      border-radius: 999px;
+      background: var(--boton);
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      font-variation-settings: "wdth" 112;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #7f1717;
+      transition: transform 120ms ease;
+    }
+    .boton:active:not(:disabled) { transform: scale(0.97); }
+    .boton:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
+    .secundario {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 15px 24px;
+      border: 2px solid rgba(255, 255, 255, 0.6);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--tinta);
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .secundario:hover { border-color: var(--verde); }
+    .enlace {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--rojo);
+      font: inherit;
+      text-decoration: underline;
+      text-underline-offset: 0.18em;
+      cursor: pointer;
+    }
+
+    /* ---------- Pregunta ---------- */
+    .vista { padding: 32px 0 56px; max-width: 46rem; }
+    @media (min-width: 960px) { .vista { padding-top: 48px; } }
+    .barra {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--tinta-suave);
+      font-variation-settings: "wdth" 108;
+      font-variant-numeric: tabular-nums;
+    }
+    .barra .tema-actual { color: var(--rojo); }
+    .progreso { height: 8px; margin: 10px 0 28px; background: rgba(255, 255, 255, 0.12); border-radius: 99px; overflow: hidden; }
+    .progreso span { display: block; height: 100%; width: 0; background: var(--verde); border-radius: 99px; transition: width 200ms ease; }
+    fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+    .enunciado {
+      margin: 0 0 22px;
+      font-size: clamp(1.4rem, 4.8vw, 2rem);
+      line-height: 1.2;
+      font-weight: 750;
+      font-variation-settings: "wdth" 106;
+      color: var(--tinta);
+    }
+    .enunciado:focus { outline: none; }
+    .opciones { display: grid; gap: 10px; }
+    .opcion {
+      position: relative;
+      display: grid;
+      grid-template-columns: 2.4rem 1fr;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px 12px 12px;
+      border: 1.5px solid var(--borde);
+      border-radius: 12px;
+      line-height: 1.35;
+      cursor: pointer;
+    }
+    .opcion:hover { border-color: var(--verde); }
+    .opcion input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+    .opcion .letra {
+      width: 2.4rem; height: 2.4rem;
+      display: grid; place-items: center;
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      border-radius: 50%;
+      font-weight: 800;
+      font-variation-settings: "wdth" 112;
+    }
+    .opcion input:focus-visible + .letra { outline: 3px solid var(--mira); outline-offset: 3px; }
+    .opcion.elegida { background: var(--carta); border-color: var(--verde); }
+    .opcion.elegida .letra { background: var(--tinta); border-color: var(--tinta); color: var(--carta); }
+    .mandos { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin-top: 28px; }
+    .pista { margin: 12px 0 0; font-size: 0.95rem; color: var(--tinta-suave); }
+    .salir { margin-top: 36px; }
+
+    /* ---------- Resultado ---------- */
+    .nota-final {
+      margin: 0;
+      font-size: clamp(3.4rem, 15vw, 6.4rem);
+      line-height: 0.9;
+      font-weight: 800;
+      font-variation-settings: "wdth" 125;
+      letter-spacing: -0.015em;
+      color: var(--verde);
+      font-variant-numeric: tabular-nums;
+    }
+    .nota-final:focus { outline: none; }
+    .nota-final span { display: block; font-size: 0.32em; line-height: 1.2; color: var(--tinta); letter-spacing: 0; font-variation-settings: "wdth" 110; }
+    .cuenta { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 16px 0 0; padding: 0; list-style: none; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .cuenta .si { color: var(--verde); }
+    .cuenta .no { color: var(--rojo); }
+    .frase { margin: 16px 0 0; font-size: 1.2rem; line-height: 1.5; }
+    .vista h2.correccion-titulo { margin-top: 48px; }
+    .correccion { list-style: none; margin: 0; padding: 0; }
+    .correccion li { padding: 20px 0 24px; border-top: 1px solid var(--raya); }
+    .correccion .estado {
+      display: flex; align-items: center; gap: 8px;
+      margin: 0;
+      font-weight: 700;
+      font-variation-settings: "wdth" 112;
+    }
+    .correccion .estado svg { width: 22px; height: 22px; flex: none; }
+    .correccion li.bien .estado { color: var(--verde); }
+    .correccion li.mal .estado { color: var(--rojo); }
+    .correccion .de-tema { color: var(--tinta-suave); font-weight: 500; font-size: 0.95rem; }
+    .correccion .pregunta { margin: 6px 0 10px; font-size: 1.15rem; line-height: 1.35; font-weight: 700; }
+    .correccion .resp { margin: 4px 0 0; color: var(--tinta-suave); }
+    .correccion .resp strong { color: var(--tinta); font-weight: 600; }
+    .correccion .porque { margin: 14px 0 0; padding-left: 14px; border-left: 3px solid var(--verde); }
+    .correccion li.mal .porque { border-left-color: var(--rojo); }
+
+    footer {
+      padding: 32px 0 48px;
+      border-top: 1px solid var(--raya);
+      color: var(--tinta-suave);
+      font-size: 0.95rem;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .boton, .progreso span { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="pagina">
+    <header class="sitio">
+      <nav class="menu" aria-label="Secciones de la web">
+        <a href="../">Luis y Gloria</a>
+        <a href="./" aria-current="page">Test Curso Glo</a>
+      </nav>
+      <span class="visitas" id="visitas" hidden></span>
+    </header>
+
+    <main>
+      <!-- ===================== Elegir tema ===================== -->
+      <section class="inicio" id="vista-inicio" aria-labelledby="t-inicio">
+        <p class="marca">Curso de limpieza de edificios y locales</p>
+        <h1 id="t-inicio"><span>Test</span><span>Curso Glo</span></h1>
+        <p class="entrada">Elige un tema y contesta todas las preguntas. Cada una tiene cuatro respuestas y solo una es la buena. Al terminar verás cuáles has acertado y por qué.</p>
+
+        <div class="a-medias" id="a-medias" hidden>
+          <button type="button" class="boton" id="continuar">Seguir con el test a medias</button>
+          <p id="a-medias-texto"></p>
+        </div>
+
+        <div class="grupo">
+          <h2>Por temas</h2>
+          <ul class="temas" id="lista-temas"></ul>
+        </div>
+        <div class="grupo">
+          <h2>De todo el curso</h2>
+          <ul class="temas" id="lista-todo"></ul>
+        </div>
+        <noscript><p class="entrada">El test necesita JavaScript activado en el navegador.</p></noscript>
+      </section>
+
+      <!-- ===================== Pregunta ===================== -->
+      <section class="vista" id="vista-pregunta" hidden>
+        <div class="barra">
+          <span class="tema-actual" id="p-tema"></span>
+          <span id="p-num"></span>
+        </div>
+        <div class="progreso" aria-hidden="true"><span id="p-progreso"></span></div>
+        <form id="p-form">
+          <fieldset aria-labelledby="p-texto">
+            <h2 class="enunciado" id="p-texto" tabindex="-1"></h2>
+            <div class="opciones" id="p-opciones"></div>
+          </fieldset>
+          <div class="mandos">
+            <button type="button" class="secundario" id="p-anterior">Anterior</button>
+            <button type="submit" class="boton" id="p-siguiente">Siguiente</button>
+          </div>
+          <p class="pista" id="p-pista">Elige una respuesta para seguir.</p>
+        </form>
+        <p class="salir"><button type="button" class="enlace" id="p-salir">Dejar el test y volver a los temas</button></p>
+      </section>
+
+      <!-- ===================== Resultado ===================== -->
+      <section class="vista" id="vista-resultado" hidden>
+        <p class="marca" id="r-tema"></p>
+        <h2 class="nota-final" id="r-nota" tabindex="-1"></h2>
+        <ul class="cuenta" id="r-cuenta"></ul>
+        <p class="frase" id="r-frase"></p>
+        <div class="mandos">
+          <button type="button" class="boton" id="r-fallos">Repetir las falladas</button>
+          <button type="button" class="secundario" id="r-repetir">Repetir este test</button>
+          <button type="button" class="secundario" id="r-otro">Elegir otro tema</button>
+        </div>
+        <h2 class="correccion-titulo">Corrección</h2>
+        <ol class="correccion" id="r-lista"></ol>
+        <div class="mandos">
+          <button type="button" class="secundario" id="r-otro-2">Elegir otro tema</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      Una web de Luis y Gloria. Preguntas preparadas a partir de los temas del curso de limpieza de edificios y locales. <a href="../">Volver a la portada</a>.
+    </footer>
+  </div>
+
+  <script>
+    // ===================== Preguntas =====================
+    // En cada pregunta, la primera respuesta de "r" es la correcta.
+    // El orden de las respuestas (y de las preguntas) se baraja al hacer el test.
+    var TEMAS = [
+      {
+        nombre: "El círculo de Sinner",
+        preguntas: [
+          { p: "¿Qué cuatro factores forman el círculo de Sinner?",
+            r: ["Acción mecánica, acción química, temperatura y tiempo", "Agua caliente, jabón neutro, bayeta y fregona", "Barrer, fregar, aclarar y secar bien el suelo", "Suciedad, superficie, producto químico y máquina"],
+            e: "El círculo de Sinner reúne los cuatro factores de una limpieza completa: la acción mecánica, la química, la temperatura y el tiempo. Se combinan entre sí, y quien se dedica a la limpieza tiene que conocerlos bien." },
+          { p: "Si uno de los cuatro factores disminuye, ¿qué hay que hacer para que la limpieza salga bien?",
+            r: ["Compensarlo subiendo uno o varios de los otros factores", "Nada: la limpieza saldrá igual de bien", "Empezar otra vez la limpieza desde el principio", "Echar siempre el doble de producto químico"],
+            e: "Los cuatro factores son variables. Si uno baja (por ejemplo, hay poco tiempo), hay que compensarlo con los demás: más acción mecánica, el producto adecuado… Así el resultado final sigue siendo bueno. Echar más producto del recomendado no es la solución." },
+          { p: "¿Qué es la acción mecánica?",
+            r: ["Frotar o cepillar para quitar la suciedad", "El producto químico que se echa en el agua", "El tiempo que se deja actuar el producto", "Lo caliente que está el agua de limpiar"],
+            e: "La acción mecánica es el hecho físico de eliminar la suciedad: el movimiento de la mano al frotar con un cepillo en la limpieza manual, o el de los cepillos de una máquina." },
+          { p: "En un túnel de lavado, ¿qué es la acción mecánica?",
+            r: ["El movimiento de los cepillos", "El detergente que se echa", "El agua caliente", "Los minutos que dura el lavado"],
+            e: "En las máquinas, la acción mecánica la hace el movimiento de sus piezas, como los cepillos de un túnel de lavado. El detergente es la acción química, el agua caliente es la temperatura y los minutos son el tiempo." },
+          { p: "¿Qué es la acción química?",
+            r: ["Los productos químicos que se usan en cada limpieza", "Frotar la superficie con fuerza y con un cepillo", "Calentar bien el agua antes de empezar a limpiar", "Los minutos que se tarda en hacer la limpieza"],
+            e: "La acción química es el conjunto de productos que se emplean en cada limpieza. Es un factor fundamental: hay que elegir el producto que se adapte a cada tipo de limpieza." },
+          { p: "¿Cuánto producto de limpieza hay que usar?",
+            r: ["La dosis que recomienda el fabricante", "Cuanto más, mejor, porque limpia más", "Un chorro a ojo, según cada persona", "La mitad de lo que dice el fabricante"],
+            e: "Hay que usar el producto en la dosis que recomienda el fabricante. Es la única forma de conseguir el mejor resultado sin dañar las superficies, el entorno ni la salud de las personas." },
+          { p: "¿Por qué la temperatura no es un factor demasiado determinante?",
+            r: ["Ayuda con la grasa, pero algunos materiales no aguantan el calor", "Porque el agua caliente no ayuda nunca a quitar la suciedad", "Porque los productos químicos solo funcionan con agua fría", "Porque la temperatura solo cuenta cuando se limpia con máquinas"],
+            e: "La temperatura hace que el producto químico funcione mejor y facilita quitar la suciedad grasa. Pero no siempre se puede subir, porque algunos materiales no resisten el agua muy caliente." },
+          { p: "¿De qué depende el tiempo de limpieza?",
+            r: ["De la superficie, la suciedad, el producto y la forma de limpiar", "Solo de las ganas que tenga ese día la persona que limpia", "De nada: siempre son diez minutos por cada superficie", "Solo de lo caliente que esté el agua que se usa para limpiar"],
+            e: "El tiempo depende del tipo de superficie, de cuánta suciedad haya acumulada, del producto que se use y de si la limpieza es manual o con máquina. Conocerlo ayuda a limpiar bien sin dañar ninguna superficie." }
+        ]
+      },
+      {
+        nombre: "Residuos y reciclaje",
+        preguntas: [
+          { p: "¿Qué es un residuo?",
+            r: ["Todo material que generamos las personas y que se va a tirar", "Solo la comida que sobra después de comer en casa", "Un producto nuevo que todavía no ha usado nadie", "Solo lo que se tira al contenedor amarillo de envases"],
+            e: "Un residuo es cualquier material generado por la actividad humana que está destinado a desecharse. Con la industrialización hay muchos más que antes, y dañan la higiene, la salud y el medio ambiente." },
+          { p: "Según su estado físico, los residuos pueden ser…",
+            r: ["Sólidos, líquidos y gaseosos", "Grandes, medianos y pequeños", "Municipales, industriales y de construcción", "Orgánicos, de papel y de vidrio"],
+            e: "Por su estado físico hay residuos sólidos (basura urbana, restos forestales), líquidos (aguas residuales, purines) y gaseosos (humo de los coches, gases de las centrales eléctricas). «Municipales, industriales y de construcción» es la clasificación según su origen." },
+          { p: "¿Qué son los RSU?",
+            r: ["Residuos Sólidos Urbanos: los de casas, oficinas y comercios", "Los residuos que salen de las obras de construcción", "Los residuos radiactivos y los de los hospitales", "Los gases que echan los coches por el tubo de escape"],
+            e: "RSU significa Residuos Sólidos Urbanos. Son los residuos municipales: vienen del uso doméstico, de las oficinas y de la actividad comercial." },
+          { p: "¿Qué tres palabras forman la regla de las tres erres?",
+            r: ["Reducir, reutilizar y reciclar", "Recoger, repartir y revisar", "Romper, recoger y retirar", "Rellenar, regalar y recordar"],
+            e: "La regla de las 3 R sirve para cuidar el medio ambiente generando menos basura: reducir lo que compramos y consumimos, reutilizar las cosas antes de tirarlas y reciclar los materiales para que se puedan volver a usar." },
+          { p: "Volver a usar las cosas y darles la mayor utilidad posible antes de tirarlas es…",
+            r: ["Reutilizar", "Reducir", "Reciclar", "Desechar"],
+            e: "Eso es reutilizar, y así baja el volumen de basura. Reducir es comprar y consumir menos, y reciclar es someter los materiales a un proceso para fabricar cosas nuevas con ellos." },
+          { p: "¿Qué se tira al contenedor amarillo?",
+            r: ["Envases de plástico, latas y briks", "Juguetes y cubos de plástico", "Botellas y tarros de vidrio", "Periódicos y cajas de cartón"],
+            e: "El amarillo es solo para envases: botellas y envases de plástico, envases de metal (latas, bandejas de aluminio, aerosoles) y briks. El vidrio va al iglú verde y el papel y el cartón, al azul." },
+          { p: "¿Cuál de estas cosas NO va al contenedor amarillo, aunque sea de plástico?",
+            r: ["Un cubo de plástico", "Una botella de agua de plástico", "Una bolsa de patatas fritas", "Un bote de champú vacío"],
+            e: "Al amarillo solo van envases. Los juguetes, biberones y chupetes, utensilios de cocina y cubos de plástico no son envases, así que no van ahí aunque sean de plástico. La botella, la bolsa de patatas y el bote de champú sí son envases." },
+          { p: "¿Qué va al contenedor azul?",
+            r: ["Cajas de cartón, periódicos y revistas", "Briks de leche y de zumo", "Servilletas y pañuelos de papel usados", "Papel de aluminio de la cocina"],
+            e: "Al azul van los envases y cajas de cartón y el papel: periódicos, libros, revistas y bolsas de papel. No van el papel de aluminio, los briks (van al amarillo), los pañales, las servilletas ni los pañuelos de papel sucios." },
+          { p: "Una caja de cartón manchada de grasa o aceite, ¿va al contenedor azul?",
+            r: ["No, el cartón manchado de grasa o aceite no va al azul", "Sí, todo el cartón va siempre al contenedor azul", "Sí, pero solo si la caja es pequeña y está doblada", "No, va al iglú verde junto con las botellas de vidrio"],
+            e: "El cartel del contenedor azul lo dice claro: el papel y el cartón manchados de grasa o aceite no van ahí, porque estropean el reciclaje del resto del papel." },
+          { p: "¿Qué se tira al iglú verde?",
+            r: ["Botellas, frascos y tarros de vidrio", "Vasos y copas de cristal", "Bombillas y tubos fluorescentes", "Platos de porcelana o cerámica"],
+            e: "El iglú verde es para envases de vidrio: botellas de vino, cava o licores, frascos de perfume y colonia y tarros de mermelada o conservas. No van bombillas, fluorescentes, porcelana, cerámica, cristal de ventanas o espejos, vasos, copas, tapones ni corchos." },
+          { p: "¿Cuál de estas cosas NO va al iglú verde?",
+            r: ["Un espejo roto", "Una botella de vino", "Un tarro de mermelada", "Un frasco de colonia"],
+            e: "El cristal de ventanas y espejos no es un envase de vidrio, así que no va al iglú verde. Las botellas, los tarros y los frascos sí." },
+          { p: "¿Qué se tira al contenedor marrón?",
+            r: ["Restos de comida, posos de café y cáscaras de huevo", "Pañales, toallitas húmedas y compresas usadas", "Cápsulas de café de aluminio o de plástico", "Arena de gato y cenizas de la chimenea"],
+            e: "El marrón es para lo orgánico: restos de comida y de jardinería, infusiones, posos de café, cáscaras de huevo, de frutos secos y de marisco, tapones de corcho, papel de cocina sucio y palillos. No van pañales, toallitas, textil sanitario, cápsulas de café, arena de gato ni cenizas." },
+          { p: "¿Qué hacemos con el aceite de cocina usado?",
+            r: ["Llevarlo en una botella cerrada al punto de recogida", "Tirarlo por el fregadero con mucha agua caliente", "Echarlo al contenedor marrón con los restos de comida", "Tirarlo al váter y tirar de la cadena"],
+            e: "Un litro de aceite contamina mil litros de agua. Se echa en una botella de plástico (de gaseosa o de agua), se lleva bien tapada al punto de recogida más cercano y con él se fabrica biodiésel." },
+          { p: "¿Dónde se tiran las pilas usadas?",
+            r: ["En un recopilador o contenedor especial de pilas", "En la basura normal, junto con el resto de cosas", "En el contenedor amarillo, con los envases de metal", "En el contenedor marrón de restos orgánicos"],
+            e: "Las pilas son residuos tóxicos: contaminan si se tiran a la basura o al agua, o si se entierran. Se dejan en contenedores especiales (recopiladores) y el ayuntamiento las envía a un confinamiento especial." },
+          { p: "¿Por qué los tubos fluorescentes van a un contenedor especial?",
+            r: ["Porque llevan vapor de mercurio y otras sustancias", "Porque no caben en los contenedores de la calle", "Porque se pueden volver a vender en las tiendas", "Porque están hechos de plástico"],
+            e: "Los fluorescentes son lámparas de descarga que llevan vapor de mercurio y otras sustancias. Por eso se recogen aparte, en contenedores específicos para lámparas." },
+          { p: "¿Qué es un Garbigune?",
+            r: ["Un centro donde los vecinos llevan residuos especiales", "Un contenedor de la calle para restos de comida", "Una empresa que limpia edificios y locales", "Un camión que recoge la basura por la noche"],
+            e: "El Garbigune es un centro de aportación voluntaria (un punto limpio). Vecinos y pequeños comercios llevan electrodomésticos de línea blanca y marrón, restos de obras de hasta 1 m³, enseres, medicinas, textiles, vidrio, pilas, papel, cartón y envases." },
+          { p: "Un frigorífico o una lavadora son electrodomésticos de línea…",
+            r: ["Blanca", "Marrón", "Verde", "Amarilla"],
+            e: "Los frigoríficos y las lavadoras son de línea blanca. Los ordenadores, televisores y vídeos son de línea marrón. Los dos tipos se llevan al Garbigune." },
+          { p: "¿Dónde dejamos la ropa, el calzado o los juguetes que ya no usamos?",
+            r: ["En el contenedor de recogida de textil", "En el contenedor amarillo de envases", "En el contenedor azul de papel y cartón", "En el contenedor marrón de orgánico"],
+            e: "Hay contenedores para la recogida de textil (ropa, calzado…) que también admiten pequeños electrodomésticos, libros, juguetes y artículos del hogar, para que se puedan reutilizar." }
+        ]
+      },
+      {
+        nombre: "Conceptos básicos",
+        preguntas: [
+          { p: "Según el curso, ¿qué es la suciedad?",
+            r: ["Un fallo en la colocación o el orden de una sustancia", "Cualquier objeto que ya no sirve y se tira a la basura", "Las bacterias y los microbios que viven en una superficie", "El polvo que solo se ve cuando entra mucha luz"],
+            e: "La suciedad es una sustancia que no está en su sitio: un fallo en su colocación o en su orden. Por ejemplo, la tierra en una maceta no es suciedad, pero en el suelo del salón sí." },
+          { p: "¿Qué es limpiar?",
+            r: ["Quitar la suciedad, las imperfecciones o los defectos de algo", "Eliminar todas las bacterias y todas las formas vivas", "Tirar a la basura todo lo que ya no sirve para nada", "Cambiar de sitio los muebles para dejar la sala ordenada"],
+            e: "La limpieza es la acción y efecto de limpiar: quitar la suciedad, las imperfecciones o los defectos de algo. Eliminar todas las formas vivas es otra cosa: la esterilización." },
+          { p: "¿Qué es la desinfección?",
+            r: ["Destruir las bacterias para que el sitio no dañe a las personas", "Eliminar todas las bacterias, microorganismos y formas vivas", "Quitar el polvo de los muebles con un paño seco y limpio", "Separar los residuos en casa para poder reciclarlos luego"],
+            e: "Desinfectar es destruir las bacterias de un ambiente o superficie para que no sea nocivo para las personas. No elimina todas las formas vivas: eso es esterilizar." },
+          { p: "¿Qué es la esterilización?",
+            r: ["Eliminar todas las bacterias y formas vivas posibles", "Destruir solo las bacterias que hacen daño a las personas", "Limpiar la superficie con agua y un poco de jabón neutro", "Abrir bien las ventanas para ventilar una habitación"],
+            e: "Esterilizar es eliminar todas las bacterias, microorganismos y formas vivas posibles. Va más allá que desinfectar, que destruye las bacterias hasta que el sitio no sea nocivo." },
+          { p: "¿Qué diferencia hay entre un residuo y la basura?",
+            r: ["El residuo se puede reutilizar o reciclar; la basura no", "La basura se puede reutilizar o reciclar; el residuo no", "Ninguna: las dos palabras significan exactamente lo mismo", "El residuo siempre es líquido y la basura siempre es sólida"],
+            e: "Un residuo es lo que su dueño desecha o quiere desechar, pero todavía puede reutilizarse o reciclarse. La basura es un residuo que ya no sirve: no se puede reutilizar ni reciclar." },
+          { p: "¿Cuáles son los criterios más usados para clasificar los residuos?",
+            r: ["Su peligrosidad, su origen y su composición", "Su color, su olor y su tamaño", "Su precio, su marca y su fecha", "El día, la hora y la calle de recogida"],
+            e: "Los criterios más utilizados son tres: según la peligrosidad de los residuos, según su origen y según su composición." },
+          { p: "¿Qué hace el personal de limpieza?",
+            r: ["Limpia y mantiene superficies y muebles con técnicas y productos adecuados", "Solo barre y friega los suelos, sin pensar en qué productos usar", "Recoge la basura de los edificios y la lleva al vertedero de la ciudad", "Arregla los muebles, las paredes y las tuberías que se han roto"],
+            e: "El personal de limpieza limpia y mantiene superficies y mobiliario de edificios y locales. Elige técnicas, productos, herramientas y máquinas para que el lugar quede higiénico y bien conservado." },
+          { p: "¿Qué normativa tiene que cumplir el personal de limpieza en su trabajo?",
+            r: ["La de seguridad y salud", "La de tráfico", "La de construcción de edificios", "Ninguna en especial"],
+            e: "El personal de limpieza trabaja cumpliendo la normativa aplicable en materia de seguridad y salud." }
+        ]
+      },
+      {
+        nombre: "Revestimientos de piedra",
+        preguntas: [
+          { p: "¿Qué tres cualidades aporta la piedra como revestimiento?",
+            r: ["Belleza, durabilidad y resistencia", "Calidez, textura y personalidad", "Ligereza, flexibilidad y bajo precio", "Brillo, suavidad y mucho color"],
+            e: "La piedra aporta belleza, durabilidad y resistencia. «Calidez, textura y personalidad» es lo que aportan los revestimientos textiles." },
+          { p: "¿Qué piedra natural es dura y resistente, ideal para cocinas con mucho uso?",
+            r: ["El granito", "La caliza", "El travertino", "El mármol"],
+            e: "El granito es la piedra natural más dura: durabilidad, resistencia y resistencia a la temperatura muy altas y muy poca porosidad. Por eso es ideal para sitios con mucho uso, como las cocinas." },
+          { p: "¿Qué piedra natural da elegancia y lujo y se usa en baños y chimeneas?",
+            r: ["El mármol", "La pizarra", "El granito", "La caliza"],
+            e: "El mármol se asocia a la elegancia y el lujo, y es ideal para baños y chimeneas. Su durabilidad, su resistencia y su porosidad son medias." },
+          { p: "¿Qué piedra natural tiene textura natural y aspecto rústico?",
+            r: ["La pizarra", "El mármol", "El cuarzo", "El terrazo"],
+            e: "La pizarra tiene textura natural y aspecto rústico, y se usa en paredes y suelos. El cuarzo y el terrazo no son naturales: son piedras artificiales." },
+          { p: "¿Se pueden usar productos ácidos para limpiar las piedras naturales?",
+            r: ["No, en ninguna de ellas", "Sí, en todas, porque la piedra es muy dura", "Solo en el granito", "Solo en el mármol"],
+            e: "En la tabla de características, la fila de productos ácidos dice NO en todas: granito, pizarra, mármol, travertino y caliza. Los ácidos dañan la piedra natural." },
+          { p: "¿Qué dos piedras naturales son las más porosas?",
+            r: ["El travertino y la caliza", "El granito y la pizarra", "El granito y el mármol", "La pizarra y el mármol"],
+            e: "El travertino y la caliza tienen porosidad alta: absorben más los líquidos y se manchan más. El granito tiene muy poca, y la pizarra y el mármol, media." },
+          { p: "¿Qué piedra natural tiene la durabilidad y la resistencia más bajas?",
+            r: ["La caliza", "El granito", "La pizarra", "El travertino"],
+            e: "La caliza tiene durabilidad y resistencia bajas, aguanta poco la temperatura y es la de mantenimiento más difícil. Es suave, porosa, cálida y acogedora, y se usa en paredes exteriores e interiores." },
+          { p: "¿Por qué la piedra natural puede necesitar un sellado?",
+            r: ["Porque es porosa y así se protege de las manchas", "Porque si no, se rompe al pisarla", "Porque si no, no se puede poner en interiores", "Porque así pesa menos y se instala mejor"],
+            e: "La porosidad es una de sus desventajas: algunas piedras naturales absorben líquidos y necesitan un sellado que las proteja de las manchas. Las otras desventajas son el coste y el peso, que obliga a una instalación profesional." },
+          { p: "¿De qué está hecho el terrazo?",
+            r: ["De mármol y cemento", "De arcillas cocidas a alta temperatura", "De madera prensada", "De vidrio y resina"],
+            e: "El terrazo es una piedra artificial de mármol más cemento, con aspecto clásico. Se usa en suelos, paredes y encimeras. Las arcillas cocidas a alta temperatura son el gres." },
+          { p: "¿Qué piedra artificial se hace con arcillas cocidas a altas temperaturas?",
+            r: ["El gres", "El terrazo", "El cuarzo", "La pizarra"],
+            e: "El gres es una mezcla de arcillas y otros materiales cocida a altas temperaturas. Tiene poca porosidad y alta resistencia, y se usa en suelos, paredes y encimeras." },
+          { p: "¿Cuál es una ventaja de las piedras artificiales?",
+            r: ["Son menos porosas y más fáciles de mantener", "Son siempre más baratas que las naturales", "Tienen un aspecto más natural", "Se reparan más fácilmente"],
+            e: "Sus ventajas son la uniformidad de color y textura, la calidad, la resistencia a manchas, rayaduras y químicos, el fácil mantenimiento, la versatilidad y la sostenibilidad. Las otras tres respuestas son justo sus desventajas: algunas son caras, tienen poca naturalidad y pueden ser más difíciles de reparar." },
+          { p: "¿Cuál es una desventaja de las piedras artificiales?",
+            r: ["A veces son más complicadas de reparar", "Absorben mucha agua", "Se manchan con mucha facilidad", "No se pueden poner en suelos"],
+            e: "Las piedras artificiales pueden ser más difíciles de reparar, tienen poca naturalidad y algunas, como el cuarzo, son caras. En cambio, son poco porosas, resisten las manchas y muchas se usan en suelos, como el terrazo o el gres." }
+        ]
+      },
+      {
+        nombre: "Tipos de revestimientos",
+        preguntas: [
+          { p: "¿Cuántos grupos de revestimientos estudiamos en el curso?",
+            r: ["Seis", "Tres", "Cuatro", "Diez"],
+            e: "Son seis: madera, piedra, metal, plástico, textiles, y vidrio y espejos." },
+          { p: "¿En qué grupo de revestimientos están el vinilo, el PVC, la melamina y el corian?",
+            r: ["Plástico", "Metal", "Textiles", "Piedra"],
+            e: "El vinilo, el PVC, la melamina y el corian son revestimientos de plástico." },
+          { p: "El acero, el aluminio, el cobre y el hierro son revestimientos de…",
+            r: ["Metal", "Piedra", "Plástico", "Vidrio"],
+            e: "Son los cuatro metales que aparecen en el curso: acero, aluminio, cobre y hierro." },
+          { p: "Las alfombras, las moquetas y los tapizados son revestimientos…",
+            r: ["Textiles", "De plástico", "De madera", "De piedra"],
+            e: "Son revestimientos textiles, hechos con tejidos de fibras naturales o sintéticas." },
+          { p: "Según su tratamiento, la madera puede ser…",
+            r: ["Tratada o sin tratar", "Natural o artificial", "Templada o espejada", "Dura o blanda"],
+            e: "Según el tratamiento, la madera es tratada (con protección) o sin tratar (sin protección). «Dura o blanda» es la clasificación según su origen, y «natural o artificial» es la de la piedra." },
+          { p: "¿Qué dos tipos de piedra hay?",
+            r: ["Natural y artificial", "Tratada y sin tratar", "Templada y espejo", "Maciza y laminada"],
+            e: "La piedra puede ser natural (granito, mármol, pizarra, caliza, travertino) o artificial (cuarzo, terrazo, cemento, mármol artificial, gres)." },
+          { p: "¿Cuál de estos materiales pertenece al grupo de vidrio y espejos?",
+            r: ["El vidrio templado", "La melamina", "El corian", "La moqueta"],
+            e: "En el grupo de vidrio y espejos están el vidrio templado y los espejos. La melamina y el corian son plásticos, y la moqueta es un textil." },
+          { p: "¿Cuál de estos NO es un revestimiento de metal?",
+            r: ["La melamina", "El aluminio", "El cobre", "El acero"],
+            e: "La melamina es un plástico. El aluminio, el cobre y el acero (y también el hierro) son metales." }
+        ]
+      },
+      {
+        nombre: "La madera",
+        preguntas: [
+          { p: "Según su origen, la madera puede ser…",
+            r: ["Dura o blanda", "Tratada o sin tratar", "Natural o artificial", "Maciza o de chapa"],
+            e: "Según su origen hay maderas duras (roble, nogal, caoba), más resistentes y duraderas, y blandas (pino, abeto, cedro), más ligeras y económicas. «Tratada o sin tratar» es la clasificación según su tratamiento." },
+          { p: "¿Cuál de estas maderas es dura?",
+            r: ["Roble", "Pino", "Abeto", "Cedro"],
+            e: "El roble es una madera dura, como el nogal y la caoba. El pino, el abeto y el cedro son maderas blandas." },
+          { p: "¿Cómo son las maderas blandas, como el pino?",
+            r: ["Más ligeras y económicas", "Más resistentes y duraderas", "Más pesadas y caras", "Imposibles de barnizar"],
+            e: "Las maderas blandas (pino, abeto, cedro) son más ligeras y económicas. Las duras (roble, nogal, caoba) son las más resistentes y duraderas." },
+          { p: "¿Cómo es la madera sin tratar?",
+            r: ["Sin protección, muy porosa y se deforma con facilidad", "Tiene una capa de barniz, es lisa y es poco porosa", "Aguanta muy bien el agua, la humedad y las manchas", "Es la que mejor resiste los productos de limpieza"],
+            e: "La madera sin tratar no tiene ninguna protección: es muy porosa, se deforma con facilidad y hay que cuidarla de las manchas, la humedad y los rayones." },
+          { p: "¿Cómo se quita el polvo a diario de la madera sin tratar?",
+            r: ["Con un paño seco o un aspirador con cepillo suave", "Con un cubo de agua caliente y un chorro de lejía", "Con un estropajo metálico para que quede lisa", "Con un paño bien empapado en alcohol de limpieza"],
+            e: "Como no tiene protección, a diario se limpia en seco: con un paño seco o con un aspirador con cepillo suave. Hay que evitar la humedad excesiva." },
+          { p: "Para la suciedad difícil en madera sin tratar, ¿qué se usa?",
+            r: ["Agua con un poco de vinagre blanco, en poca cantidad", "Amoníaco puro, sin rebajarlo con nada de agua", "Mucha agua caliente con un buen chorro de lejía", "Un producto abrasivo y un estropajo de aluminio"],
+            e: "Para la suciedad difícil se usa agua y vinagre blanco en pocas cantidades. Las manchas leves se frotan con un paño seco o con una esponja humedecida en agua." },
+          { p: "¿Cómo se limpia cada semana la madera tratada?",
+            r: ["Con un paño humedecido en agua y jabón neutro", "Con lejía y un estropajo para que quede limpia", "Con amoníaco, para que la madera brille más", "Con un paño mojado en agua mezclada con alcohol"],
+            e: "Cada semana, con un paño humedecido en agua y jabón neutro. A diario basta con quitar el polvo con un paño seco o un poco húmedo." },
+          { p: "¿Qué hay que evitar al limpiar la madera barnizada o lacada?",
+            r: ["Abrasivos, estropajos metálicos, amoníaco y alcohol", "El paño humedecido con agua y jabón neutro", "Quitarle el polvo a diario con un paño seco", "Limpiarla con un paño una vez a la semana"],
+            e: "Los productos abrasivos, las esponjas metálicas y los limpiadores con amoníaco o alcohol dañan el barniz. El paño húmedo con jabón neutro y quitar el polvo a diario es justo lo que se recomienda." },
+          { p: "¿Qué acabado de la madera es natural pero necesita mucho mantenimiento?",
+            r: ["Encerado", "Barnizado", "Lacado", "Aceitado"],
+            e: "El encerado es un acabado natural de alto mantenimiento. El barnizado es una capa que repele el agua y la suciedad y se limpia rápido; el lacado (brillante o mate) resiste muy bien las manchas; el aceitado resalta la veta y protege de la humedad." },
+          { p: "¿Qué acabado resalta la veta natural de la madera y la protege de la humedad?",
+            r: ["Aceitado", "Lacado", "Barnizado", "Encerado"],
+            e: "El aceitado resalta la veta natural de la madera y la protege contra la humedad. Para mantenerlo, hay que aplicar aceite regularmente." },
+          { p: "¿Qué madera es económica y se usa en muebles y suelos?",
+            r: ["La laminada o aglomerada", "La maciza, de una pieza", "La de chapa decorativa", "La de caoba maciza"],
+            e: "La madera laminada o aglomerada es económica y se usa en muebles y suelos. La maciza va en estructuras y muebles de alta calidad, y las chapas, en revestimientos y decoración." },
+          { p: "¿Qué le puede pasar a la madera con mucha humedad?",
+            r: ["Puede hincharse o coger moho", "Se vuelve más dura", "Gana brillo", "No le pasa nada"],
+            e: "La humedad puede hinchar la madera o hacer que salga moho. Otros factores que la dañan son el sol directo, los productos químicos y los arañazos y golpes." },
+          { p: "¿Qué le hace el sol directo a la madera?",
+            r: ["Puede decolorarla o agrietarla", "La protege de la humedad", "La hace más resistente", "Le da más brillo"],
+            e: "El sol directo puede decolorar o agrietar la madera. Por eso es uno de los factores que la dañan, junto con la humedad, los productos químicos y los golpes." }
+        ]
+      },
+      {
+        nombre: "Revestimientos textiles",
+        preguntas: [
+          { p: "¿Qué aportan los revestimientos textiles?",
+            r: ["Calidez, textura y personalidad", "Belleza, durabilidad y resistencia", "Frescor, brillo y dureza", "Impermeabilidad y dureza"],
+            e: "Los textiles aportan calidez, textura y personalidad. «Belleza, durabilidad y resistencia» es lo que aporta la piedra." },
+          { p: "¿Dónde encontramos revestimientos textiles?",
+            r: ["En suelos, paredes, muebles y ventanas", "Solo en el suelo, en forma de alfombras", "Solo en las camas: sábanas y mantas", "Solo en los baños: toallas y alfombrillas"],
+            e: "Están en el suelo (alfombras y moquetas de lana, algodón, seda, yute u otras fibras naturales o sintéticas), en las paredes, en los muebles (tapizados) y en las ventanas (cortinas)." },
+          { p: "¿Qué hay que hacer antes de limpiar cualquier revestimiento textil?",
+            r: ["Leer las instrucciones del fabricante", "Mojarlo con agua caliente", "Echarle lejía para desinfectar", "Cepillarlo con un cepillo metálico"],
+            e: "Antes de limpiar cualquier textil hay que leer las instrucciones del fabricante o la etiqueta, para saber qué método y qué productos se pueden usar sin estropearlo." },
+          { p: "¿Qué tres cosas hay que tener en cuenta al limpiar textiles?",
+            r: ["Frecuencia, método y productos", "Color, precio y tamaño", "Peso, forma y marca", "Día, hora y temperatura"],
+            e: "Hay que pensar en la frecuencia (cada cuánto se limpia), el método (cómo se limpia) y los productos (con qué se limpia)." },
+          { p: "¿Qué textiles necesitan limpiarse con menos frecuencia?",
+            r: ["Los de las paredes y los muebles", "Los del suelo", "Los de las ventanas", "Todos se limpian igual de a menudo"],
+            e: "La frecuencia depende del uso y de la suciedad. Los textiles de paredes y muebles se limpian menos que los del suelo y las ventanas." },
+          { p: "¿Qué productos se usan para limpiar textiles?",
+            r: ["Suaves y específicos para textiles", "Los más fuertes que haya", "Lejía en todos los casos", "Disolvente o aguarrás"],
+            e: "Hay que usar productos suaves y específicos, porque algunos químicos pueden dañar o decolorar los revestimientos textiles." },
+          { p: "¿Cómo se limpian habitualmente las alfombras y moquetas del suelo?",
+            r: ["Aspirándolas con regularidad", "Fregándolas con lejía cada día", "Lavándolas con agua hirviendo", "Barriéndolas con una escoba dura"],
+            e: "Los textiles del suelo se aspiran regularmente. Si hace falta más, se usa un limpiador comercial o agua con detergente." },
+          { p: "¿Qué hay que hacer cuando cae una mancha en una alfombra?",
+            r: ["Quitarla de inmediato", "Esperar a que se seque", "Dejarla para la limpieza del mes", "Taparla con un mueble"],
+            e: "Uno de los consejos del curso es quitar las manchas de inmediato: cuanto más tiempo pasa, más se agarran al tejido." },
+          { p: "Según el material, ¿qué métodos hay para limpiar textiles?",
+            r: ["Aspirar, limpieza en seco o lavado profesional", "Fregar con fregona, lejía y agua caliente", "Meterlo todo en la lavadora a 90 grados", "Frotarlo con un cepillo metálico y jabón"],
+            e: "El método depende del material y de cómo está hecho el textil: aspirar, limpiar en seco o llevarlo a un lavado profesional." },
+          { p: "¿Cómo se limpian los textiles de las paredes y las ventanas?",
+            r: ["Se aspiran o se limpian con un paño húmedo", "Se friegan con lejía y estropajo", "Se mojan con una manguera", "No se limpian nunca"],
+            e: "Las telas de las paredes y las ventanas normalmente se aspiran, y también se puede usar un paño húmedo." },
+          { p: "¿Cuál de estos es uno de los consejos extra para los textiles?",
+            r: ["Usar protectores en muebles, alfombras y ventanas", "Limpiarlos solo una vez al año, en primavera", "No mirar la etiqueta para no perder tiempo", "Usar siempre el producto más fuerte que haya"],
+            e: "Los consejos extra son: usar protectores en muebles, alfombras y ventanas; limpiar con regularidad; aspirar y quitar las manchas de inmediato; mirar la etiqueta o las instrucciones; y confiar en un profesional cuando haga falta." }
+        ]
+      }
+    ];
+
+    // ===================== El test =====================
+    (function () {
+      "use strict";
+      var LETRAS = ["A", "B", "C", "D"];
+      var GUARDADO = "test-curso-glo";        // test a medias
+      var NOTAS = "test-curso-glo-notas";     // último resultado de cada test
+      var MEZCLA = 20;                         // preguntas del test mezclado
+
+      var test = null;     // el test en curso
+      var ultimo = null;   // el último test corregido, para repetirlo
+
+      function $(id) { return document.getElementById(id); }
+      function el(etiqueta, clase, texto) {
+        var n = document.createElement(etiqueta);
+        if (clase) n.className = clase;
+        if (texto != null) n.textContent = texto;
+        return n;
+      }
+      function barajar(lista) {
+        var a = lista.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+      function leer(clave) { try { return JSON.parse(localStorage.getItem(clave)); } catch (e) { return null; } }
+      function guardar(clave, valor) { try { localStorage.setItem(clave, JSON.stringify(valor)); } catch (e) {} }
+      function borrar(clave) { try { localStorage.removeItem(clave); } catch (e) {} }
+
+      // Identificador de cada pregunta: "tema-pregunta" (empezando en 0)
+      function datos(id) {
+        var p = String(id).split("-");
+        var t = TEMAS[+p[0]];
+        return t && t.preguntas[+p[1]];
+      }
+      function temaDe(id) { var n = +String(id).split("-")[0]; return "Tema " + (n + 1) + " · " + TEMAS[n].nombre; }
+      function idsDelTema(n) { return TEMAS[n].preguntas.map(function (_, i) { return n + "-" + i; }); }
+      function todasLasIds() { var a = []; TEMAS.forEach(function (_, n) { a = a.concat(idsDelTema(n)); }); return a; }
+      function preguntasEn(n) { return n === 1 ? "1 pregunta" : n + " preguntas"; }
+
+      // Los tests que se pueden elegir
+      function catalogo() {
+        var lista = TEMAS.map(function (t, n) {
+          return { clave: "tema" + (n + 1), num: "Tema " + (n + 1), titulo: t.nombre, ids: function () { return idsDelTema(n); }, total: t.preguntas.length };
+        });
+        var total = todasLasIds().length;
+        lista.push({ clave: "mezcla", num: "Mezcla", titulo: "Preguntas al azar de todos los temas", ids: function () { return barajar(todasLasIds()).slice(0, MEZCLA); }, total: MEZCLA, todo: true });
+        lista.push({ clave: "completo", num: "Examen completo", titulo: "Todas las preguntas del curso", ids: todasLasIds, total: total, todo: true });
+        return lista;
+      }
+      function tituloDe(clave) {
+        var c = catalogo().filter(function (x) { return x.clave === clave; })[0];
+        if (c) return c.todo ? c.num : c.num + " · " + c.titulo;
+        return "Repaso de las falladas";
+      }
+
+      // ---------- Cambiar de pantalla ----------
+      function vista(nombre, foco) {
+        ["inicio", "pregunta", "resultado"].forEach(function (v) { $("vista-" + v).hidden = v !== nombre; });
+        var seccion = $("vista-" + nombre);
+        var arriba = seccion.getBoundingClientRect().top;
+        if (arriba < 0 || arriba > window.innerHeight * 0.4) {
+          window.scrollTo(0, Math.max(0, window.pageYOffset + arriba - 12));
+        }
+        if (foco) { try { foco.focus({ preventScroll: true }); } catch (e) { foco.focus(); } }
+      }
+
+      // ---------- Elegir tema ----------
+      function botonTest(c, notas) {
+        var li = el("li");
+        var b = el("button", "tema");
+        b.type = "button";
+        b.appendChild(el("span", "num", c.num));
+        b.appendChild(el("span", "nombre", c.titulo));
+        var info = el("span", "info", preguntasEn(c.total));
+        var nota = notas[c.clave];
+        if (nota) {
+          info.appendChild(document.createTextNode(" · La última vez: "));
+          info.appendChild(el("strong", null, nota.a + " de " + nota.n));
+        }
+        b.appendChild(info);
+        b.addEventListener("click", function () { empezar(c.clave, c.ids()); });
+        li.appendChild(b);
+        return li;
+      }
+      function mostrarInicio() {
+        var notas = leer(NOTAS) || {};
+        var temas = $("lista-temas"), todo = $("lista-todo");
+        temas.textContent = ""; todo.textContent = "";
+        catalogo().forEach(function (c) { (c.todo ? todo : temas).appendChild(botonTest(c, notas)); });
+
+        var g = valido(leer(GUARDADO));
+        $("a-medias").hidden = !g;
+        if (g) {
+          var hechas = g.respuestas.filter(function (r) { return r != null; }).length;
+          $("a-medias-texto").textContent = g.titulo + ": llevas " + hechas + " de " + g.preguntas.length + " contestadas.";
+        }
+        vista("inicio");
+      }
+      // Un test guardado solo vale si todas sus preguntas siguen existiendo
+      function valido(g) {
+        if (!g || !g.preguntas || !g.preguntas.length || !g.respuestas) return null;
+        for (var i = 0; i < g.preguntas.length; i++) {
+          if (!datos(g.preguntas[i].id)) return null;
+        }
+        return g;
+      }
+
+      // ---------- Hacer el test ----------
+      function empezar(clave, ids) {
+        test = {
+          clave: clave,
+          titulo: tituloDe(clave),
+          preguntas: barajar(ids).map(function (id) { return { id: id, orden: barajar([0, 1, 2, 3]) }; }),
+          pos: 0
+        };
+        test.respuestas = test.preguntas.map(function () { return null; });
+        guardar(GUARDADO, test);
+        mostrarPregunta();
+      }
+      function mostrarPregunta() {
+        var n = test.preguntas.length;
+        var q = test.preguntas[test.pos];
+        var d = datos(q.id);
+        var mezclado = test.clave === "mezcla" || test.clave === "completo" || test.clave === "fallos";
+        $("p-tema").textContent = mezclado ? temaDe(q.id) : test.titulo;
+        $("p-num").textContent = "Pregunta " + (test.pos + 1) + " de " + n;
+        $("p-progreso").style.width = ((test.pos + 1) / n * 100) + "%";
+        $("p-texto").textContent = d.p;
+
+        var caja = $("p-opciones");
+        caja.textContent = "";
+        q.orden.forEach(function (original, k) {
+          var label = el("label", "opcion");
+          var input = el("input");
+          input.type = "radio";
+          input.name = "respuesta";
+          input.value = original;
+          input.checked = test.respuestas[test.pos] === original;
+          label.appendChild(input);
+          label.appendChild(el("span", "letra", LETRAS[k]));
+          label.appendChild(el("span", "texto", d.r[original]));
+          if (input.checked) label.classList.add("elegida");
+          input.addEventListener("change", function () { elegir(original); });
+          caja.appendChild(label);
+        });
+
+        $("p-anterior").hidden = test.pos === 0;
+        $("p-siguiente").textContent = test.pos === n - 1 ? "Terminar y corregir" : "Siguiente";
+        actualizarBotones();
+        vista("pregunta", $("p-texto"));
+      }
+      function elegir(original) {
+        test.respuestas[test.pos] = original;
+        document.querySelectorAll("#p-opciones .opcion").forEach(function (l) {
+          l.classList.toggle("elegida", l.querySelector("input").checked);
+        });
+        guardar(GUARDADO, test);
+        actualizarBotones();
+      }
+      function actualizarBotones() {
+        var contestada = test.respuestas[test.pos] != null;
+        $("p-siguiente").disabled = !contestada;
+        $("p-pista").hidden = contestada;
+      }
+
+      $("p-form").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        if (test.respuestas[test.pos] == null) return;
+        if (test.pos < test.preguntas.length - 1) {
+          test.pos++;
+          guardar(GUARDADO, test);
+          mostrarPregunta();
+        } else {
+          corregir();
+        }
+      });
+      $("p-anterior").addEventListener("click", function () {
+        if (test.pos > 0) { test.pos--; guardar(GUARDADO, test); mostrarPregunta(); }
+      });
+      $("p-salir").addEventListener("click", function () { mostrarInicio(); });
+      $("continuar").addEventListener("click", function () {
+        var g = valido(leer(GUARDADO));
+        if (!g) { mostrarInicio(); return; }
+        test = g;
+        // Si se dejó en una pregunta sin contestar, volver a la primera que falte
+        var falta = test.respuestas.indexOf(null);
+        if (falta !== -1 && falta < test.pos) test.pos = falta;
+        mostrarPregunta();
+      });
+
+      // ---------- Corrección ----------
+      var ICONO_BIEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>';
+      var ICONO_MAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></svg>';
+
+      function corregir() {
+        var n = test.preguntas.length;
+        var aciertos = 0, fallos = [];
+        var lista = $("r-lista");
+        lista.textContent = "";
+        var mezclado = test.clave === "mezcla" || test.clave === "completo" || test.clave === "fallos";
+
+        test.preguntas.forEach(function (q, i) {
+          var d = datos(q.id);
+          var elegida = test.respuestas[i];
+          var bien = elegida === 0;
+          if (bien) aciertos++; else fallos.push(q.id);
+
+          var li = el("li", bien ? "bien" : "mal");
+          var estado = el("p", "estado");
+          estado.innerHTML = bien ? ICONO_BIEN : ICONO_MAL;
+          estado.appendChild(document.createTextNode((i + 1) + ". " + (bien ? "Acertada" : "Fallada")));
+          if (mezclado) estado.appendChild(el("span", "de-tema", "· " + temaDe(q.id)));
+          li.appendChild(estado);
+          li.appendChild(el("p", "pregunta", d.p));
+
+          var tuya = el("p", "resp", "Tu respuesta: ");
+          tuya.appendChild(el("strong", null, elegida == null ? "sin contestar" : d.r[elegida]));
+          li.appendChild(tuya);
+          if (!bien) {
+            var buena = el("p", "resp", "La correcta: ");
+            buena.appendChild(el("strong", null, d.r[0]));
+            li.appendChild(buena);
+          }
+          var porque = el("p", "porque");
+          porque.appendChild(el("strong", null, "Por qué: "));
+          porque.appendChild(document.createTextNode(d.e));
+          li.appendChild(porque);
+          lista.appendChild(li);
+        });
+
+        var pct = Math.round(aciertos / n * 100);
+        $("r-tema").textContent = test.titulo;
+        $("r-nota").innerHTML = "";
+        $("r-nota").appendChild(document.createTextNode(aciertos + " de " + n));
+        $("r-nota").appendChild(el("span", null, aciertos === 1 ? "acierto" : "aciertos"));
+
+        var cuenta = $("r-cuenta");
+        cuenta.textContent = "";
+        cuenta.appendChild(el("li", "si", "Acertadas: " + aciertos));
+        cuenta.appendChild(el("li", "no", "Falladas: " + (n - aciertos)));
+        cuenta.appendChild(el("li", null, pct + " %"));
+
+        var frase;
+        if (aciertos === n) frase = "¡Perfecto, todas bien! Abajo tienes la explicación de cada pregunta por si quieres repasar.";
+        else if (pct >= 80) frase = "Muy bien. Mira abajo las que has fallado: cada una trae la respuesta correcta y el porqué.";
+        else if (pct >= 50) frase = "Bien, pero hay que repasar. Lee abajo la explicación de las falladas y vuelve a intentarlo.";
+        else frase = "Este tema hay que repasarlo. Lee con calma las explicaciones de abajo y repite el test.";
+        $("r-frase").textContent = frase;
+
+        $("r-fallos").hidden = fallos.length === 0;
+        $("r-fallos").textContent = fallos.length === 1 ? "Repetir la fallada" : "Repetir las " + fallos.length + " falladas";
+
+        if (test.clave !== "fallos") {
+          var notas = leer(NOTAS) || {};
+          notas[test.clave] = { a: aciertos, n: n };
+          guardar(NOTAS, notas);
+        }
+        ultimo = { clave: test.clave, ids: test.preguntas.map(function (q) { return q.id; }), fallos: fallos };
+        borrar(GUARDADO);
+        test = null;
+        vista("resultado", $("r-nota"));
+      }
+
+      $("r-fallos").addEventListener("click", function () { if (ultimo && ultimo.fallos.length) empezar("fallos", ultimo.fallos); });
+      $("r-repetir").addEventListener("click", function () { if (ultimo) empezar(ultimo.clave, ultimo.ids); });
+      $("r-otro").addEventListener("click", mostrarInicio);
+      $("r-otro-2").addEventListener("click", mostrarInicio);
+
+      mostrarInicio();
+    })();
+
+    // Contador de visitas (servicio gratuito Abacus), el mismo que en la portada.
+    // Cuenta una vez por visita: si se pasa a otra página en la misma pestaña, solo lee.
+    (function () {
+      var contada = false;
+      try { contada = sessionStorage.getItem("visita-contada") === "1"; } catch (e) {}
+      var url = "https://abacus.jasoncameron.dev/" + (contada ? "get" : "hit") + "/luis-gloria.com/visitas";
+      fetch(url)
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (d) {
+          if (typeof d.value !== "number") return;
+          try { sessionStorage.setItem("visita-contada", "1"); } catch (e) {}
+          var v = document.getElementById("visitas");
+          v.textContent = new Intl.NumberFormat("es-ES").format(d.value) + (d.value === 1 ? " visita" : " visitas");
+          v.hidden = false;
+        })
+        .catch(function () {});
+    })();
+  </script>
+</body>
+</html>

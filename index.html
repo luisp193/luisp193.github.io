@@ -92,6 +92,8 @@
       font-variation-settings: "wdth" 112;
     }
     .sitio a { text-decoration: none; color: var(--verde); }
+    .menu { display: flex; flex-wrap: wrap; gap: 4px 20px; }
+    .menu a + a { color: var(--tinta); }
     .sitio { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; }
     .visitas { color: var(--tinta-suave); font-weight: 500; font-variant-numeric: tabular-nums; }
     .datos { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 12px 0 0; padding: 0; list-style: none; font-size: 0.95rem; color: var(--tinta-suave); font-variant-numeric: tabular-nums; }
@@ -362,6 +364,25 @@
     .captura a { width: fit-content; max-width: 100%; }
     .captura figcaption { margin-top: 10px; font-size: 0.95rem; color: var(--tinta-suave); }
 
+    /* Botón del test: rojo como los de descarga, pero sin parpadear */
+    .empezar {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 32px;
+      padding: 18px 28px;
+      background: var(--boton);
+      color: var(--boton-texto);
+      border: 3px solid var(--boton);
+      border-radius: 999px;
+      box-shadow: 0 4px 0 #7f1717;
+      font-size: 1.125rem;
+      font-weight: 700;
+      font-variation-settings: "wdth" 112;
+      text-decoration: none;
+      transition: transform 120ms ease;
+    }
+    .empezar:active { transform: scale(0.97); }
+
     footer {
       padding: 32px 0 48px;
       border-top: 1px solid var(--raya);
@@ -370,7 +391,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .foto img, .mira, .descargar { transition: none; }
+      .foto img, .mira, .descargar, .empezar { transition: none; }
       .descargar { animation: none; }
     }
   </style>
@@ -378,7 +399,10 @@
 <body>
   <div class="pagina">
     <header class="sitio">
-      <a href="./">Luis y Gloria</a>
+      <nav class="menu" aria-label="Secciones de la web">
+        <a href="./">Luis y Gloria</a>
+        <a href="test-curso-glo/">Test Curso Glo</a>
+      </nav>
       <span class="visitas" id="visitas" hidden></span>
     </header>
 
@@ -416,6 +440,30 @@
           </li>
         </ul>
       </section>
+
+      <!-- ===================== Test Curso Glo ===================== -->
+      <article class="programa" id="test-curso-glo" aria-labelledby="t-test">
+        <section class="portada">
+          <div>
+            <p class="marca">Para practicar el curso de limpieza</p>
+            <h2 class="titulo-programa" id="t-test"><span>Test</span><span>Curso Glo</span></h2>
+            <p class="entrada">Preguntas del curso de limpieza de edificios y locales, con cuatro respuestas cada una. Al terminar ves cuáles has acertado y la explicación de cada una.</p>
+            <a class="empezar" href="test-curso-glo/">Empezar el test</a>
+            <p class="nota">78 preguntas en siete temas. Se puede hacer por temas o todo mezclado, en el móvil o en el ordenador.</p>
+          </div>
+          <div>
+            <ul class="ficha" aria-label="Temas del test">
+              <li><span>Tema 1</span><span>El círculo de Sinner</span></li>
+              <li><span>Tema 2</span><span>Residuos y reciclaje</span></li>
+              <li><span>Tema 3</span><span>Conceptos básicos</span></li>
+              <li><span>Tema 4</span><span>Revestimientos de piedra</span></li>
+              <li><span>Tema 5</span><span>Tipos de revestimientos</span></li>
+              <li><span>Tema 6</span><span>La madera</span></li>
+              <li><span>Tema 7</span><span>Revestimientos textiles</span></li>
+            </ul>
+          </div>
+        </section>
+      </article>
 
       <!-- ===================== Simulador Foto ===================== -->
       <article class="programa" id="simulador" aria-labelledby="t-simulador">
