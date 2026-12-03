@@ -277,6 +277,37 @@
     .recordar input { width: 22px; height: 22px; accent-color: var(--carta); }
     .error { margin: 16px 0 0; padding-left: 14px; border-left: 3px solid var(--rojo); color: var(--tinta); }
 
+    /* ---------- Diapositivas en la corrección ---------- */
+    .diapos { display: grid; gap: 10px; margin-top: 14px; }
+    @media (min-width: 720px) { .diapos { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); } }
+    .diapo {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 1px solid var(--raya);
+      border-radius: 8px;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--tinta-suave);
+      font: inherit;
+      cursor: zoom-in;
+    }
+    .diapo.lista { background: #fff; }
+    .diapo .cargando { display: grid; place-items: center; min-height: 140px; font-size: 0.95rem; }
+    .diapo.lista .cargando { display: none; }
+    .diapo img { display: block; width: 100%; height: auto; max-height: 75vh; object-fit: contain; }
+    .diapo img:not([src]) { display: none; }
+    .pie-diapo { margin: 6px 0 0; font-size: 0.9rem; color: var(--tinta-suave); }
+
+    .visor { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; background: #07170e; }
+    .visor-barra { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; color: var(--tinta-suave); font-size: 0.95rem; }
+    .visor-barra .secundario { padding: 10px 20px; }
+    .visor-caja { flex: 1; min-height: 0; overflow: auto; display: grid; place-items: center; padding: 8px; }
+    .visor-caja img { max-width: 100%; max-height: 100%; background: #fff; border-radius: 6px; cursor: zoom-in; }
+    .visor.grande .visor-caja { place-items: start; }
+    .visor.grande .visor-caja img { max-width: none; max-height: none; cursor: zoom-out; }
+    body.con-visor { overflow: hidden; }
+
     footer {
       padding: 32px 0 48px;
       border-top: 1px solid var(--raya);
@@ -321,7 +352,7 @@
       <section class="inicio" id="vista-inicio" aria-labelledby="t-inicio" hidden>
         <p class="marca">Curso de limpieza de edificios y locales</p>
         <h1 id="t-inicio"><span>Test</span><span>Curso Glo</span></h1>
-        <p class="entrada">Elige un tema y contesta todas las preguntas. Cada una tiene cuatro respuestas y solo una es la buena. Al terminar verás cuáles has acertado y por qué.</p>
+        <p class="entrada">Elige un tema y contesta las preguntas: cada una tiene cuatro respuestas y solo una es la buena. Cada test saca primero las que aún no has visto. Al terminar verás cuáles has acertado, por qué, y la diapositiva del curso donde está la respuesta.</p>
 
         <div class="a-medias" id="a-medias" hidden>
           <button type="button" class="boton" id="continuar">Seguir con el test a medias</button>
@@ -381,8 +412,18 @@
 
     <footer>
       Una web de Luis y Gloria. Preguntas preparadas a partir de los temas del curso de limpieza de edificios y locales. <a href="../">Volver a la portada</a>.
+      <p class="olvidar" id="progreso" hidden><button type="button" class="enlace" id="b-progreso">Empezar de cero (borrar lo que llevo)</button></p>
       <p class="olvidar" id="olvidar" hidden><button type="button" class="enlace" id="b-olvidar">Olvidar la contraseña en este dispositivo</button></p>
     </footer>
+  </div>
+
+  <!-- Visor para ampliar las diapositivas -->
+  <div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Diapositiva ampliada" hidden>
+    <div class="visor-barra">
+      <span>Toca la imagen para verla a tamaño real</span>
+      <button type="button" class="secundario" id="visor-cerrar">Cerrar</button>
+    </div>
+    <div class="visor-caja" id="visor-caja"><img id="visor-img" alt=""></div>
   </div>
 
   <script>
@@ -398,7 +439,9 @@
       var LETRAS = ["A", "B", "C", "D"];
       var GUARDADO = "test-curso-glo";        // test a medias
       var NOTAS = "test-curso-glo-notas";     // último resultado de cada test
-      var MEZCLA = 20;                         // preguntas del test mezclado
+      var VISTAS = "test-curso-glo-vistas";   // cuántas veces ha salido cada pregunta
+      var FALLADAS = "test-curso-glo-falladas"; // las falladas que aún no se han acertado
+      var POR_TEMA = 15, MEZCLA = 20, EXAMEN = 40, MIS_FALLADAS = 20; // preguntas de cada test
 
       var test = null;     // el test en curso
       var ultimo = null;   // el último test corregido, para repetirlo
@@ -433,14 +476,36 @@
       function todasLasIds() { var a = []; TEMAS.forEach(function (_, n) { a = a.concat(idsDelTema(n)); }); return a; }
       function preguntasEn(n) { return n === 1 ? "1 pregunta" : n + " preguntas"; }
 
+      // Elige n preguntas de la lista: primero las que menos han salido en este
+      // dispositivo, y entre ellas al azar. Así no se repiten hasta haber visto todas.
+      function escoger(ids, n) {
+        var vistas = leer(VISTAS) || {};
+        return barajar(ids).sort(function (a, b) { return (vistas[a] || 0) - (vistas[b] || 0); }).slice(0, n);
+      }
+      function cuantasVistas(ids) {
+        var vistas = leer(VISTAS) || {};
+        return ids.filter(function (id) { return vistas[id]; }).length;
+      }
+      function misFalladas() { return (leer(FALLADAS) || []).filter(function (id) { return datos(id); }); }
+
       // Los tests que se pueden elegir
       function catalogo() {
         var lista = TEMAS.map(function (t, n) {
-          return { clave: "tema" + (n + 1), num: "Tema " + (n + 1), titulo: t.nombre, ids: function () { return idsDelTema(n); }, total: t.preguntas.length };
+          var banco = idsDelTema(n);
+          return { clave: "tema" + (n + 1), num: "Tema " + (n + 1), titulo: t.nombre, banco: banco,
+                   total: Math.min(POR_TEMA, banco.length), ids: function () { return escoger(banco, POR_TEMA); } };
         });
-        var total = todasLasIds().length;
-        lista.push({ clave: "mezcla", num: "Mezcla", titulo: "Preguntas al azar de todos los temas", ids: function () { return barajar(todasLasIds()).slice(0, MEZCLA); }, total: MEZCLA, todo: true });
-        lista.push({ clave: "completo", num: "Examen completo", titulo: "Todas las preguntas del curso", ids: todasLasIds, total: total, todo: true });
+        var todas = todasLasIds();
+        var falladas = misFalladas();
+        if (falladas.length) {
+          lista.push({ clave: "falladas", num: "Mis falladas", titulo: "Las que has fallado y aún no has acertado", banco: falladas,
+                       total: Math.min(MIS_FALLADAS, falladas.length), todo: true, falladas: true,
+                       ids: function () { return barajar(falladas).slice(0, MIS_FALLADAS); } });
+        }
+        lista.push({ clave: "mezcla", num: "Mezcla", titulo: "Preguntas al azar de todos los temas", banco: todas,
+                     total: MEZCLA, todo: true, ids: function () { return escoger(todas, MEZCLA); } });
+        lista.push({ clave: "examen", num: "Examen", titulo: "Un examen largo de todo el curso", banco: todas,
+                     total: EXAMEN, todo: true, ids: function () { return escoger(todas, EXAMEN); } });
         return lista;
       }
       function tituloDe(clave) {
@@ -448,6 +513,7 @@
         if (c) return c.todo ? c.num : c.num + " · " + c.titulo;
         return "Repaso de las falladas";
       }
+      function esMezclado(clave) { return String(clave).indexOf("tema") !== 0; }
 
       // ---------- Cambiar de pantalla ----------
       function vista(nombre, foco) {
@@ -467,13 +533,18 @@
         b.type = "button";
         b.appendChild(el("span", "num", c.num));
         b.appendChild(el("span", "nombre", c.titulo));
-        var info = el("span", "info", preguntasEn(c.total));
-        var nota = notas[c.clave];
-        if (nota) {
-          info.appendChild(document.createTextNode(" · La última vez: "));
-          info.appendChild(el("strong", null, nota.a + " de " + nota.n));
+        if (c.falladas) {
+          b.appendChild(el("span", "info", "Te quedan " + preguntasEn(c.banco.length) + " por acertar. Cada repaso saca hasta " + MIS_FALLADAS + "."));
+        } else {
+          b.appendChild(el("span", "info", "Cada test: " + c.total + " de " + c.banco.length + " preguntas"));
+          var info = el("span", "info", "Has visto " + cuantasVistas(c.banco) + " de " + c.banco.length);
+          var nota = notas[c.clave];
+          if (nota) {
+            info.appendChild(document.createTextNode(" · La última vez: "));
+            info.appendChild(el("strong", null, nota.a + " de " + nota.n));
+          }
+          b.appendChild(info);
         }
-        b.appendChild(info);
         b.addEventListener("click", function () { empezar(c.clave, c.ids()); });
         li.appendChild(b);
         return li;
@@ -517,7 +588,7 @@
         var n = test.preguntas.length;
         var q = test.preguntas[test.pos];
         var d = datos(q.id);
-        var mezclado = test.clave === "mezcla" || test.clave === "completo" || test.clave === "fallos";
+        var mezclado = esMezclado(test.clave);
         $("p-tema").textContent = mezclado ? temaDe(q.id) : test.titulo;
         $("p-num").textContent = "Pregunta " + (test.pos + 1) + " de " + n;
         $("p-progreso").style.width = ((test.pos + 1) / n * 100) + "%";
@@ -592,14 +663,21 @@
         var n = test.preguntas.length;
         var aciertos = 0, fallos = [];
         var lista = $("r-lista");
+        if (observador) observador.disconnect();
         lista.textContent = "";
-        var mezclado = test.clave === "mezcla" || test.clave === "completo" || test.clave === "fallos";
+        var mezclado = esMezclado(test.clave);
+        var vistas = leer(VISTAS) || {};
+        var falladas = leer(FALLADAS) || [];
 
         test.preguntas.forEach(function (q, i) {
           var d = datos(q.id);
           var elegida = test.respuestas[i];
           var bien = elegida === 0;
           if (bien) aciertos++; else fallos.push(q.id);
+          vistas[q.id] = (vistas[q.id] || 0) + 1;
+          var f = falladas.indexOf(q.id);
+          if (bien && f !== -1) falladas.splice(f, 1);
+          if (!bien && f === -1) falladas.push(q.id);
 
           var li = el("li", bien ? "bien" : "mal");
           var estado = el("p", "estado");
@@ -621,6 +699,24 @@
           porque.appendChild(el("strong", null, "Por qué: "));
           porque.appendChild(document.createTextNode(d.e));
           li.appendChild(porque);
+          if (d.i && d.i.length) {
+            var caja = el("div", "diapos");
+            d.i.forEach(function (nombre) {
+              var b = el("button", "diapo");
+              b.type = "button";
+              b.dataset.img = nombre;
+              b.setAttribute("aria-label", "Ampliar la diapositiva del curso");
+              b.appendChild(el("span", "cargando", "Cargando la diapositiva…"));
+              var img = el("img");
+              img.alt = "Diapositiva del curso con la respuesta (" + temaDe(q.id) + ")";
+              b.appendChild(img);
+              b.addEventListener("click", function () { if (img.src) ampliar(img, b); });
+              caja.appendChild(b);
+              observar(b);
+            });
+            li.appendChild(caja);
+            li.appendChild(el("p", "pie-diapo", (d.i.length > 1 ? "Diapositivas del curso" : "Diapositiva del curso") + " donde se ve la respuesta. Toca para ampliar."));
+          }
           lista.appendChild(li);
         });
 
@@ -646,7 +742,9 @@
         $("r-fallos").hidden = fallos.length === 0;
         $("r-fallos").textContent = fallos.length === 1 ? "Repetir la fallada" : "Repetir las " + fallos.length + " falladas";
 
-        if (test.clave !== "fallos") {
+        guardar(VISTAS, vistas);
+        guardar(FALLADAS, falladas);
+        if (test.clave !== "fallos" && test.clave !== "falladas") {
           var notas = leer(NOTAS) || {};
           notas[test.clave] = { a: aciertos, n: n };
           guardar(NOTAS, notas);
@@ -656,6 +754,51 @@
         test = null;
         vista("resultado", $("r-nota"));
       }
+
+      // ---------- Diapositivas (cifradas, se cargan al llegar a ellas) ----------
+      var llaveActual = null;
+      var diapos = {};
+      function diapositiva(nombre) {
+        if (!diapos[nombre]) {
+          diapos[nombre] = fetch("img/" + nombre + ".bin")
+            .then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+            .then(function (buf) { return crypto.subtle.decrypt({ name: "AES-GCM", iv: new Uint8Array(buf, 0, 12) }, llaveActual, new Uint8Array(buf, 12)); })
+            .then(function (claro) { return URL.createObjectURL(new Blob([claro], { type: "image/webp" })); });
+          diapos[nombre].catch(function () { delete diapos[nombre]; });
+        }
+        return diapos[nombre];
+      }
+      function cargar(b) {
+        diapositiva(b.dataset.img).then(function (url) {
+          b.querySelector("img").src = url;
+          b.classList.add("lista");
+        }, function () { b.querySelector(".cargando").textContent = "No se ha podido cargar la diapositiva."; });
+      }
+      var observador = ("IntersectionObserver" in window) ? new IntersectionObserver(function (entradas) {
+        entradas.forEach(function (e) { if (e.isIntersecting) { observador.unobserve(e.target); cargar(e.target); } });
+      }, { rootMargin: "600px 0px" }) : null;
+      function observar(b) { if (observador) observador.observe(b); else cargar(b); }
+
+      var desde = null;
+      function ampliar(img, boton) {
+        desde = boton;
+        $("visor-img").src = img.src;
+        $("visor-img").alt = img.alt;
+        $("visor").classList.remove("grande");
+        $("visor").hidden = false;
+        document.body.classList.add("con-visor");
+        $("visor-cerrar").focus();
+      }
+      function cerrarVisor() {
+        if ($("visor").hidden) return;
+        $("visor").hidden = true;
+        document.body.classList.remove("con-visor");
+        if (desde) desde.focus();
+      }
+      $("visor-cerrar").addEventListener("click", cerrarVisor);
+      $("visor-img").addEventListener("click", function () { $("visor").classList.toggle("grande"); });
+      $("visor-caja").addEventListener("click", function (ev) { if (ev.target === this) cerrarVisor(); });
+      document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") cerrarVisor(); });
 
       $("r-fallos").addEventListener("click", function () { if (ultimo && ultimo.fallos.length) empezar("fallos", ultimo.fallos); });
       $("r-repetir").addEventListener("click", function () { if (ultimo) empezar(ultimo.clave, ultimo.ids); });
@@ -684,9 +827,11 @@
               base, { name: "AES-GCM", length: 256 }, true, ["decrypt"]);
           });
       }
-      function entrar(temas) {
+      function entrar(temas, llave) {
         TEMAS = temas;
+        llaveActual = llave;
         $("olvidar").hidden = !leer(LLAVE);
+        $("progreso").hidden = false;
         mostrarInicio();
       }
       function pedirClave(aviso) {
@@ -713,7 +858,7 @@
               return temas;
             });
           })
-          .then(function (temas) { $("clave").value = ""; entrar(temas); },
+          .then(function (temas) { $("clave").value = ""; entrar(temas, llave); },
                 function () { pedirClave("Contraseña incorrecta. Prueba otra vez."); $("clave").select(); })
           .then(function () { boton.disabled = false; boton.textContent = "Entrar"; });
       });
@@ -721,8 +866,18 @@
         borrar(LLAVE);
         borrar(GUARDADO);
         TEMAS = null;
+        llaveActual = null;
+        Object.keys(diapos).forEach(function (k) { diapos[k].then(function (u) { URL.revokeObjectURL(u); }, function () {}); });
+        diapos = {};
         $("olvidar").hidden = true;
+        $("progreso").hidden = true;
         pedirClave();
+      });
+
+      $("b-progreso").addEventListener("click", function () {
+        if (!window.confirm("¿Borrar lo que llevas en este dispositivo? Se olvidan las preguntas vistas, las falladas y las notas.")) return;
+        borrar(VISTAS); borrar(FALLADAS); borrar(NOTAS); borrar(GUARDADO);
+        mostrarInicio();
       });
 
       function desbloquear() {
@@ -737,8 +892,8 @@
             var g = leer(LLAVE);
             if (!g || g.sal !== p.sal) { pedirClave(); return; }
             return crypto.subtle.importKey("raw", deB64(g.llave), "AES-GCM", false, ["decrypt"])
-              .then(abrir)
-              .then(entrar, function () { borrar(LLAVE); pedirClave(); });
+              .then(function (k) { return abrir(k).then(function (temas) { entrar(temas, k); }); })
+              .catch(function () { borrar(LLAVE); pedirClave(); });
           })
           .catch(function () { pedirClave("No se han podido cargar las preguntas. Comprueba la conexión y recarga la página."); });
       }
